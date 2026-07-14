@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+    <h1 style="text-align: center;">My Profile</h1>
+    
+    <div style="margin-top: 20px;">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Role:</strong> {{ user.get_role_display }}</p>
+        {% if user.company_name %}
+            <p><strong>Company:</strong> {{ user.company_name }}</p>
+        {% endif %}
+        <p><strong>Bio:</strong> {{ user.bio|default:"No bio provided" }}</p>
+        {% if user.phone %}
+            <p><strong>Phone:</strong> {{ user.phone }}</p>
+        {% endif %}
+    </div>
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="/users/profile/edit/" style="background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">Edit Profile</a>
+    </div>
+</div>
+{% endblock %}
