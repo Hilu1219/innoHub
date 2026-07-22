@@ -42,3 +42,30 @@ def solution_detail(request, pk):
 def rate_solution(request, pk):
     messages.info(request, 'Rating feature coming soon!')
     return redirect('challenges:solution_detail', pk=pk)
+@login_required
+def my_challenges(request):
+    """Show challenges created by the logged-in startup"""
+    if not request.user.is_startup():
+        messages.error(request, 'Only startups can view their challenges!')
+        return redirect('challenges:list')
+    
+    challenges = Challenge.objects.filter(startup=request.user)
+    context = {
+        'challenges': challenges,
+        'total_challenges': challenges.count(),
+    }
+    return render(request, 'challenges/my_challenges.html', context)
+
+@login_required
+def my_solutions(request):
+    """Show solutions submitted by the logged-in innovator"""
+    if not request.user.is_innovator():
+        messages.error(request, 'Only innovators can view their solutions!')
+        return redirect('challenges:list')
+    
+    solutions = Solution.objects.filter(innovator=request.user)
+    context = {
+        'solutions': solutions,
+        'total_solutions': solutions.count(),
+    }
+    return render(request, 'challenges/my_solutions.html', context)

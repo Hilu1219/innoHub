@@ -1,112 +1,351 @@
 {% extends 'base.html' %}
-{% load static %}
+
+{% block page_title %}Home{% endblock %}
+{% block page_subtitle %}Innovation starts here{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="hero-section text-center">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <div class="mb-4">
-                    <i class="fas fa-rocket" style="font-size: 60px; color: #00d2ff;"></i>
+
+<!-- ============================================================
+     HERO SECTION — POWERFUL & INSPIRING
+     ============================================================ -->
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="hero-content">
+            <!-- Badge -->
+            <div class="hero-badge">
+                <i class="fas fa-rocket"></i>
+                Ministry of Innovation & Technology
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="hero-title">
+                Where Innovation
+                <span class="highlight">Meets Collaboration</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="hero-subtitle">
+                Connect with startups, innovators, and mentors to solve real-world problems.
+                Join Ethiopia's fastest-growing innovation ecosystem.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="hero-buttons">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'core:dashboard' %}" class="btn-hero-primary">
+                        <i class="fas fa-chart-pie"></i> Go to Dashboard
+                    </a>
+                {% else %}
+                    <a href="{% url 'users:register' %}" class="btn-hero-primary">
+                        <i class="fas fa-user-plus"></i> Get Started Free
+                    </a>
+                    <a href="{% url 'challenges:list' %}" class="btn-hero-secondary">
+                        <i class="fas fa-tasks"></i> Browse Challenges
+                    </a>
+                {% endif %}
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">{{ total_users|default:0 }}+</span>
+                    <span class="hero-stat-label">Users</span>
                 </div>
-                <h1>Welcome to <span class="highlight">InnoHub</span></h1>
-                <p class="subtitle">Where Innovation Meets Collaboration — Connect, Solve, and Grow Together</p>
-                <div class="mt-4">
-                    {% if user.is_authenticated %}
-                        <a href="/dashboard/" class="btn btn-primary-custom me-2">
-                            <i class="fas fa-chart-pie me-2"></i> Go to Dashboard
-                        </a>
-                    {% else %}
-                        <a href="/users/register/" class="btn btn-primary-custom me-2">
-                            <i class="fas fa-user-plus me-2"></i> Get Started
-                        </a>
-                        <a href="/challenges/" class="btn btn-success-custom">
-                            <i class="fas fa-tasks me-2"></i> Browse Challenges
-                        </a>
-                    {% endif %}
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">{{ total_challenges|default:0 }}+</span>
+                    <span class="hero-stat-label">Challenges</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">{{ total_solutions|default:0 }}+</span>
+                    <span class="hero-stat-label">Solutions</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">0</span>
+                    <span class="hero-stat-label">Collaborations</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Illustration -->
+        <div class="hero-illustration">
+            <div class="illustration-circle">
+                <div class="illustration-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="floating-element elem-1">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="floating-element elem-2">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="floating-element elem-3">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="floating-element elem-4">
+                    <i class="fas fa-handshake"></i>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Stats Section -->
-<section class="container mb-5">
-    <div class="row g-4">
-        <div class="col-md-3 col-sm-6">
-            <div class="stat-card">
-                <div class="icon"><i class="fas fa-users text-primary"></i></div>
-                <div class="number">{{ total_users }}</div>
-                <div class="label">Total Users</div>
+<!-- ============================================================
+     SECTION DIVIDER
+     ============================================================ -->
+<div class="section-divider">
+    <span class="divider-line"></span>
+    <span class="divider-icon"><i class="fas fa-chart-line"></i></span>
+    <span class="divider-line"></span>
+</div>
+
+<!-- ============================================================
+     SECTION 1: STATISTICS — With Background Tint
+     ============================================================ -->
+<section class="section-stats">
+    <div class="section-header">
+        <h2 class="section-title">Platform <span class="highlight">Performance</span></h2>
+        <p class="section-subtitle">Real-time metrics from Ethiopia's innovation ecosystem</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card-premium">
+            <div class="stat-card-premium-inner">
+                <div class="stat-card-premium-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4);">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-card-premium-content">
+                    <span class="stat-card-premium-number">{{ total_users|default:0 }}</span>
+                    <span class="stat-card-premium-label">Active Users</span>
+                    <span class="stat-card-premium-trend up">
+                        <i class="fas fa-arrow-up"></i> 12% growth
+                    </span>
+                </div>
             </div>
         </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="stat-card" style="border-left-color: #00b894;">
-                <div class="icon"><i class="fas fa-tasks text-success"></i></div>
-                <div class="number">{{ total_challenges }}</div>
-                <div class="label">Challenges</div>
+
+        <div class="stat-card-premium">
+            <div class="stat-card-premium-inner">
+                <div class="stat-card-premium-icon" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div class="stat-card-premium-content">
+                    <span class="stat-card-premium-number">{{ total_challenges|default:0 }}</span>
+                    <span class="stat-card-premium-label">Challenges</span>
+                    <span class="stat-card-premium-trend up">
+                        <i class="fas fa-arrow-up"></i> 8% growth
+                    </span>
+                </div>
             </div>
         </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="stat-card" style="border-left-color: #fdcb6e;">
-                <div class="icon"><i class="fas fa-lightbulb text-warning"></i></div>
-                <div class="number">{{ total_solutions }}</div>
-                <div class="label">Solutions</div>
+
+        <div class="stat-card-premium">
+            <div class="stat-card-premium-inner">
+                <div class="stat-card-premium-icon" style="background: linear-gradient(135deg, #34d399, #10b981);">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="stat-card-premium-content">
+                    <span class="stat-card-premium-number">{{ total_solutions|default:0 }}</span>
+                    <span class="stat-card-premium-label">Solutions</span>
+                    <span class="stat-card-premium-trend up">
+                        <i class="fas fa-arrow-up"></i> 15% growth
+                    </span>
+                </div>
             </div>
         </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="stat-card" style="border-left-color: #e17055;">
-                <div class="icon"><i class="fas fa-star text-danger"></i></div>
-                <div class="number">0</div>
-                <div class="label">Collaborations</div>
+
+        <div class="stat-card-premium">
+            <div class="stat-card-premium-inner">
+                <div class="stat-card-premium-icon" style="background: linear-gradient(135deg, #fb923c, #f97316);">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="stat-card-premium-content">
+                    <span class="stat-card-premium-number">0</span>
+                    <span class="stat-card-premium-label">Collaborations</span>
+                    <span class="stat-card-premium-trend neutral">
+                        <i class="fas fa-minus"></i> Starting soon
+                    </span>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Recent Challenges -->
-<section class="container mb-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold"><i class="fas fa-fire text-warning me-2"></i>Recent Challenges</h2>
-        <a href="/challenges/" class="btn btn-outline-primary">View All <i class="fas fa-arrow-right ms-2"></i></a>
+<!-- ============================================================
+     SECTION DIVIDER
+     ============================================================ -->
+<div class="section-divider">
+    <span class="divider-line"></span>
+    <span class="divider-icon"><i class="fas fa-cogs"></i></span>
+    <span class="divider-line"></span>
+</div>
+
+<!-- ============================================================
+     SECTION 2: HOW IT WORKS — With Background Tint
+     ============================================================ -->
+<section class="section-how-it-works">
+    <div class="section-header">
+        <h2 class="section-title">How <span class="highlight">It Works</span></h2>
+        <p class="section-subtitle">Three simple steps to drive innovation</p>
     </div>
-    
+
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon">
+                <i class="fas fa-building"></i>
+            </div>
+            <h4 class="step-title">Startups Post</h4>
+            <p class="step-description">
+                Share your challenges and describe what you need solved.
+                Get access to Ethiopia's top talent.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon" style="background: rgba(251,191,36,0.12); color: #fbbf24;">
+                <i class="fas fa-lightbulb"></i>
+            </div>
+            <h4 class="step-title">Innovators Solve</h4>
+            <p class="step-description">
+                Browse challenges and submit innovative solutions.
+                Build your portfolio and earn recognition.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon" style="background: rgba(251,146,60,0.12); color: #fb923c;">
+                <i class="fas fa-star"></i>
+            </div>
+            <h4 class="step-title">Mentors Validate</h4>
+            <p class="step-description">
+                Review solutions, provide ratings, and help select
+                the best innovations for impact.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     SECTION DIVIDER
+     ============================================================ -->
+<div class="section-divider">
+    <span class="divider-line"></span>
+    <span class="divider-icon"><i class="fas fa-fire"></i></span>
+    <span class="divider-line"></span>
+</div>
+
+<!-- ============================================================
+     SECTION 3: RECENT CHALLENGES — With Background Tint
+     ============================================================ -->
+<section class="section-challenges">
+    <div class="section-header">
+        <h2 class="section-title">Recent <span class="highlight">Challenges</span></h2>
+        <p class="section-subtitle">Fresh opportunities waiting for solutions</p>
+        <a href="{% url 'challenges:list' %}" class="section-view-all">
+            View All <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
     <div class="row g-4">
         {% if recent_challenges %}
             {% for challenge in recent_challenges %}
                 <div class="col-md-4">
-                    <div class="card card-hover h-100">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="badge bg-primary">{{ challenge.get_category_display }}</span>
-                                <small class="text-muted"><i class="far fa-clock me-1"></i>{{ challenge.deadline|timeuntil }} left</small>
-                            </div>
-                            <h5 class="card-title fw-bold">{{ challenge.title|truncatechars:40 }}</h5>
-                            <p class="card-text text-muted">{{ challenge.description|truncatewords:15 }}</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <div>
-                                    <small class="text-muted">
-                                        <i class="fas fa-building me-1"></i>
-                                        {{ challenge.startup.company_name|default:challenge.startup.username }}
-                                    </small>
-                                </div>
-                                <a href="/challenges/{{ challenge.id }}/" class="btn btn-sm btn-primary">View Details</a>
-                            </div>
+                    <div class="card-premium h-100">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge" style="background: #10b981; color: #fff; padding: 4px 14px; border-radius: 50px; font-size: 11px;">
+                                {{ challenge.get_category_display }}
+                            </span>
+                            <small class="text-muted">
+                                <i class="far fa-clock me-1"></i>{{ challenge.deadline|timeuntil }}
+                            </small>
+                        </div>
+                        <h6 class="fw-bold">{{ challenge.title|truncatechars:40 }}</h6>
+                        <p class="text-muted small">{{ challenge.description|truncatewords:15 }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-building me-1"></i>
+                                {{ challenge.startup.company_name|default:challenge.startup.username }}
+                            </small>
+                            <a href="/challenges/{{ challenge.id }}/" class="btn btn-sm" style="background:#10b981;color:#fff;border-radius:50px;padding:4px 16px;">
+                                View
+                            </a>
                         </div>
                     </div>
                 </div>
             {% endfor %}
         {% else %}
+            <!-- ============================================================
+                 INSPIRING EMPTY STATE (When No Challenges)
+                 ============================================================ -->
             <div class="col-12">
-                <div class="card">
-                    <div class="card-body text-center py-5">
-                        <i class="fas fa-tasks fa-3x text-muted mb-3"></i>
-                        <h5>No Challenges Available</h5>
-                        <p class="text-muted">Be the first to post a challenge!</p>
-                        {% if user.is_authenticated and user.is_startup %}
-                            <a href="/challenges/create/" class="btn btn-success">Create Challenge</a>
-                        {% endif %}
+                <div class="empty-state-container">
+                    <div class="empty-state-content">
+                        <!-- Illustration -->
+                        <div class="empty-state-illustration">
+                            <div class="empty-state-icon-wrapper">
+                                <div class="empty-state-icon-bg">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <div class="empty-state-sparkle sparkle-1">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="empty-state-sparkle sparkle-2">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="empty-state-sparkle sparkle-3">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Text Content -->
+                        <h3 class="empty-state-title">
+                            🚀 Be the First <span class="highlight">Innovator</span>
+                        </h3>
+                        <p class="empty-state-subtitle">
+                            No challenges posted yet. That means <strong>you</strong> have the opportunity to
+                            shape the future of innovation in Ethiopia. Start by posting your challenge today!
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="empty-state-actions">
+                            {% if user.is_authenticated and user.is_startup %}
+                                <a href="{% url 'challenges:create' %}" class="btn-empty-primary">
+                                    <i class="fas fa-plus-circle"></i> Post Your First Challenge
+                                </a>
+                                <a href="{% url 'challenges:list' %}" class="btn-empty-secondary">
+                                    <i class="fas fa-eye"></i> See How It Works
+                                </a>
+                            {% else %}
+                                <a href="{% url 'users:register' %}" class="btn-empty-primary">
+                                    <i class="fas fa-user-plus"></i> Join as a Startup
+                                </a>
+                                <a href="{% url 'users:login' %}" class="btn-empty-secondary">
+                                    <i class="fas fa-sign-in-alt"></i> Sign In
+                                </a>
+                            {% endif %}
+                        </div>
+
+                        <!-- Quick Tips -->
+                        <div class="empty-state-tips">
+                            <div class="tip-item">
+                                <span class="tip-icon">💡</span>
+                                <span class="tip-text">Share a real problem you're facing</span>
+                            </div>
+                            <div class="tip-item">
+                                <span class="tip-icon">🎯</span>
+                                <span class="tip-text">Define clear goals and expectations</span>
+                            </div>
+                            <div class="tip-item">
+                                <span class="tip-icon">🤝</span>
+                                <span class="tip-text">Attract top innovators and mentors</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -114,64 +353,1006 @@
     </div>
 </section>
 
-<!-- How It Works -->
-<section class="container mb-5">
-    <h2 class="text-center fw-bold mb-5"><i class="fas fa-cogs text-primary me-2"></i>How It Works</h2>
-    <div class="row g-4 text-center">
-        <div class="col-md-4">
-            <div class="card card-hover h-100 p-4">
-                <div class="mb-3">
-                    <i class="fas fa-building" style="font-size: 48px; color: #00d2ff;"></i>
-                </div>
-                <h5 class="fw-bold">1. Startups Post</h5>
-                <p class="text-muted">Share your challenges and problems. Describe what you need solved.</p>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card card-hover h-100 p-4">
-                <div class="mb-3">
-                    <i class="fas fa-lightbulb" style="font-size: 48px; color: #fdcb6e;"></i>
-                </div>
-                <h5 class="fw-bold">2. Innovators Solve</h5>
-                <p class="text-muted">Browse challenges and submit your innovative solutions.</p>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card card-hover h-100 p-4">
-                <div class="mb-3">
-                    <i class="fas fa-star" style="font-size: 48px; color: #e17055;"></i>
-                </div>
-                <h5 class="fw-bold">3. Mentors Validate</h5>
-                <p class="text-muted">Review solutions, provide ratings, and help select the best.</p>
-            </div>
+<!-- ============================================================
+     SECTION DIVIDER
+     ============================================================ -->
+<div class="section-divider">
+    <span class="divider-line"></span>
+    <span class="divider-icon"><i class="fas fa-rocket"></i></span>
+    <span class="divider-line"></span>
+</div>
+
+<!-- ============================================================
+     SECTION 4: CTA BANNER
+     ============================================================ -->
+<section class="cta-banner">
+    <div class="cta-content">
+        <h3 class="cta-title">
+            Ready to Make an <span class="highlight">Impact</span>?
+        </h3>
+        <p class="cta-subtitle">
+            Join thousands of innovators, startups, and mentors on InnoHub.
+            Together, we drive national innovation.
+        </p>
+        <div class="cta-buttons">
+            {% if not user.is_authenticated %}
+                <a href="{% url 'users:register' %}" class="btn-hero-primary">
+                    <i class="fas fa-user-plus"></i> Get Started Free
+                </a>
+                <a href="{% url 'users:login' %}" class="btn-hero-secondary" style="background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.3);">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            {% else %}
+                <a href="{% url 'challenges:list' %}" class="btn-hero-primary">
+                    <i class="fas fa-tasks"></i> Explore Challenges
+                </a>
+                <a href="{% url 'core:dashboard' %}" class="btn-hero-secondary" style="background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.3);">
+                    <i class="fas fa-chart-pie"></i> Go to Dashboard
+                </a>
+            {% endif %}
         </div>
     </div>
 </section>
 
-<!-- Call to Action -->
-<section class="container mb-5">
-    <div class="card bg-primary text-white p-5 text-center" style="background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%); border: none; border-radius: 20px;">
-        <h3 class="fw-bold">Ready to Make an Impact?</h3>
-        <p class="mb-4">Join thousands of innovators, startups, and mentors on InnoHub</p>
-        {% if not user.is_authenticated %}
-            <div>
-                <a href="/users/register/" class="btn btn-light btn-lg me-2">
-                    <i class="fas fa-user-plus me-2"></i> Get Started
-                </a>
-                <a href="/users/login/" class="btn btn-outline-light btn-lg">
-                    <i class="fas fa-sign-in-alt me-2"></i> Login
-                </a>
-            </div>
-        {% else %}
-            <div>
-                <a href="/challenges/" class="btn btn-light btn-lg me-2">
-                    <i class="fas fa-tasks me-2"></i> Explore Challenges
-                </a>
-                <a href="/dashboard/" class="btn btn-outline-light btn-lg">
-                    <i class="fas fa-chart-pie me-2"></i> Dashboard
-                </a>
-            </div>
-        {% endif %}
-    </div>
-</section>
+<!-- ============================================================
+     STYLES
+     ============================================================ -->
+<style>
+    /* ============================================================
+       SECTION DIVIDER
+       ============================================================ */
+    .section-divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 40px 0 35px;
+        padding: 0 20px;
+    }
+
+    .divider-line {
+        flex: 1;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+    }
+
+    .divider-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #10b981;
+        font-size: 16px;
+        flex-shrink: 0;
+        border: 2px solid #e2e8f0;
+    }
+
+    /* ============================================================
+       SECTION HEADER
+       ============================================================ */
+    .section-header {
+        text-align: center;
+        margin-bottom: 32px;
+        position: relative;
+    }
+
+    .section-header .section-title {
+        font-size: 30px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 4px;
+        letter-spacing: -0.5px;
+    }
+
+    .section-header .section-title .highlight {
+        color: #10b981;
+        position: relative;
+    }
+
+    .section-header .section-title .highlight::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #10b981, #06b6d4);
+        border-radius: 4px;
+    }
+
+    .section-header .section-subtitle {
+        color: #64748b;
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .section-header .section-view-all {
+        display: inline-block;
+        color: #10b981;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        margin-top: 4px;
+    }
+
+    .section-header .section-view-all:hover {
+        color: #059669;
+        transform: translateX(4px);
+    }
+
+    /* ============================================================
+       SECTION BACKGROUND TINTS
+       ============================================================ */
+    .section-stats {
+        padding: 10px 0 20px;
+    }
+
+    .section-how-it-works {
+        background: linear-gradient(180deg, #f8fafc, #ffffff);
+        padding: 30px 0 20px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+    }
+
+    .section-challenges {
+        padding: 10px 0 20px;
+    }
+
+    /* ============================================================
+       HERO SECTION
+       ============================================================ */
+    .hero-section {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        border-radius: 20px;
+        padding: 50px 40px;
+        margin-bottom: 10px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(16,185,129,0.05), transparent 70%);
+        border-radius: 50%;
+    }
+
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(6,182,212,0.05), transparent 70%);
+        border-radius: 50%;
+    }
+
+    .hero-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-content {
+        color: #fff;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background: rgba(16,185,129,0.15);
+        color: #10b981;
+        padding: 4px 16px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 16px;
+        border: 1px solid rgba(16,185,129,0.15);
+    }
+
+    .hero-badge i {
+        margin-right: 6px;
+    }
+
+    .hero-title {
+        font-size: 44px;
+        font-weight: 900;
+        line-height: 1.2;
+        margin-bottom: 16px;
+        letter-spacing: -0.5px;
+    }
+
+    .hero-title .highlight {
+        color: #10b981;
+        position: relative;
+    }
+
+    .hero-title .highlight::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #10b981, #06b6d4);
+        border-radius: 4px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+        color: rgba(255,255,255,0.7);
+        max-width: 500px;
+        line-height: 1.7;
+        margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+    }
+
+    .btn-hero-primary {
+        background: linear-gradient(135deg, #10b981, #06b6d4);
+        color: #fff;
+        padding: 12px 32px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-hero-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 32px rgba(16,185,129,0.35);
+        color: #fff;
+    }
+
+    .btn-hero-secondary {
+        background: rgba(255,255,255,0.08);
+        color: #fff;
+        padding: 12px 32px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 1.5px solid rgba(255,255,255,0.15);
+    }
+
+    .btn-hero-secondary:hover {
+        background: rgba(255,255,255,0.15);
+        color: #fff;
+        transform: translateY(-3px);
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 24px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hero-stat {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero-stat-number {
+        font-size: 22px;
+        font-weight: 800;
+        color: #fff;
+    }
+
+    .hero-stat-label {
+        font-size: 12px;
+        color: rgba(255,255,255,0.4);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .hero-stat-divider {
+        width: 1px;
+        background: rgba(255,255,255,0.06);
+    }
+
+    /* ============================================================
+       HERO ILLUSTRATION
+       ============================================================ */
+    .hero-illustration {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .illustration-circle {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(6,182,212,0.05));
+        border: 2px solid rgba(16,185,129,0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.03); }
+    }
+
+    .illustration-icon {
+        font-size: 64px;
+        color: #10b981;
+    }
+
+    .floating-element {
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: rgba(255,255,255,0.6);
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .elem-1 { top: -10px; right: 10px; animation-delay: 0s; color: #fbbf24; }
+    .elem-2 { bottom: -10px; left: 10px; animation-delay: 1s; color: #34d399; }
+    .elem-3 { top: 20px; left: -20px; animation-delay: 2s; color: #fb923c; }
+    .elem-4 { bottom: 20px; right: -20px; animation-delay: 3s; color: #8b5cf6; }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+    }
+
+    /* ============================================================
+       STAT CARDS
+       ============================================================ */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .stat-card-premium {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 4px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #10b981, #06b6d4);
+    }
+
+    .stat-card-premium:nth-child(1)::before {
+        background: linear-gradient(90deg, #10b981, #06b6d4);
+    }
+
+    .stat-card-premium:nth-child(2)::before {
+        background: linear-gradient(90deg, #fbbf24, #f59e0b);
+    }
+
+    .stat-card-premium:nth-child(3)::before {
+        background: linear-gradient(90deg, #34d399, #10b981);
+    }
+
+    .stat-card-premium:nth-child(4)::before {
+        background: linear-gradient(90deg, #fb923c, #f97316);
+    }
+
+    .stat-card-premium:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+    }
+
+    .stat-card-premium-inner {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 24px;
+    }
+
+    .stat-card-premium-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        color: #fff;
+        flex-shrink: 0;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+    }
+
+    .stat-card-premium-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .stat-card-premium-number {
+        display: block;
+        font-size: 28px;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
+    }
+
+    .stat-card-premium-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: #64748b;
+        margin-top: 2px;
+    }
+
+    .stat-card-premium-trend {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-top: 4px;
+        padding: 2px 10px;
+        border-radius: 50px;
+        background: #f1f5f9;
+    }
+
+    .stat-card-premium-trend.up {
+        color: #10b981;
+        background: rgba(16,185,129,0.10);
+    }
+
+    .stat-card-premium-trend.down {
+        color: #ef4444;
+        background: rgba(239,68,68,0.10);
+    }
+
+    .stat-card-premium-trend.neutral {
+        color: #94a3b8;
+        background: #f1f5f9;
+    }
+
+    /* ============================================================
+       HOW IT WORKS
+       ============================================================ */
+    .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+
+    .step-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 30px 24px;
+        text-align: center;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .step-card:hover {
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        transform: translateY(-4px);
+    }
+
+    .step-card .step-number {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        font-size: 40px;
+        font-weight: 900;
+        color: rgba(0,0,0,0.04);
+    }
+
+    .step-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(16,185,129,0.08);
+        color: #10b981;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin: 0 auto 16px;
+    }
+
+    .step-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 8px;
+    }
+
+    .step-description {
+        font-size: 14px;
+        color: #64748b;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* ============================================================
+       CTA BANNER
+       ============================================================ */
+    .cta-banner {
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        border-radius: 20px;
+        padding: 48px 40px;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .cta-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+
+    .cta-title .highlight {
+        color: #10b981;
+    }
+
+    .cta-subtitle {
+        font-size: 16px;
+        color: rgba(255,255,255,0.6);
+        max-width: 500px;
+        margin: 0 auto 24px;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .card-premium {
+        background: #fff;
+        border: none;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-premium:hover {
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .btn-accent {
+        background: linear-gradient(135deg, #10b981, #06b6d4);
+        color: #fff;
+        border: none;
+        padding: 10px 28px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-accent:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 32px rgba(16,185,129,0.35);
+        color: #fff;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 992px) {
+        .hero-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 32px;
+        }
+
+        .hero-subtitle {
+            max-width: 100%;
+            font-size: 16px;
+        }
+
+        .hero-buttons {
+            justify-content: center;
+        }
+
+        .hero-stats {
+            justify-content: center;
+        }
+
+        .hero-illustration {
+            display: none;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .steps-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .section-header .section-title {
+            font-size: 24px;
+        }
+
+        .cta-title {
+            font-size: 24px;
+        }
+
+        .section-divider {
+            margin: 30px 0 25px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .hero-section {
+            padding: 30px 20px;
+        }
+
+        .hero-title {
+            font-size: 26px;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn-hero-primary,
+        .btn-hero-secondary {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .steps-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .cta-banner {
+            padding: 30px 20px;
+        }
+
+        .cta-title {
+            font-size: 20px;
+        }
+
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cta-buttons .btn-hero-primary,
+        .cta-buttons .btn-hero-secondary {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .hero-stats {
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-stat-divider {
+            display: none;
+        }
+
+        .stat-card-premium-inner {
+            padding: 16px 20px;
+        }
+
+        .stat-card-premium-number {
+            font-size: 22px;
+        }
+
+        .stat-card-premium-icon {
+            width: 44px;
+            height: 44px;
+            font-size: 18px;
+        }
+
+        .section-header .section-title {
+            font-size: 20px;
+        }
+
+        .section-divider {
+            margin: 20px 0 15px;
+        }
+    }
+    /* ============================================================
+   INSPIRING EMPTY STATE
+   ============================================================ */
+.empty-state-container {
+    background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+    border: 2px solid #d1fae5;
+    border-radius: 20px;
+    padding: 50px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.empty-state-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(16,185,129,0.05), transparent 70%);
+    border-radius: 50%;
+}
+
+.empty-state-container::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(6,182,212,0.04), transparent 70%);
+    border-radius: 50%;
+}
+
+.empty-state-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Illustration */
+.empty-state-illustration {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.empty-state-icon-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.empty-state-icon-bg {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(6,182,212,0.08));
+    border: 2px solid rgba(16,185,129,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: #10b981;
+    animation: pulse-soft 3s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+.empty-state-sparkle {
+    position: absolute;
+    font-size: 16px;
+    color: #fbbf24;
+    animation: sparkle 2.5s ease-in-out infinite;
+}
+
+.empty-state-sparkle.sparkle-1 {
+    top: -6px;
+    right: -6px;
+    animation-delay: 0s;
+}
+
+.empty-state-sparkle.sparkle-2 {
+    bottom: 0px;
+    left: -10px;
+    animation-delay: 0.8s;
+}
+
+.empty-state-sparkle.sparkle-3 {
+    bottom: 20px;
+    right: -10px;
+    animation-delay: 1.6s;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.4; transform: scale(0.8) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(20deg); }
+}
+
+/* Text Content */
+.empty-state-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.empty-state-title .highlight {
+    color: #10b981;
+}
+
+.empty-state-subtitle {
+    font-size: 16px;
+    color: #475569;
+    max-width: 500px;
+    margin: 0 auto 24px;
+    line-height: 1.7;
+}
+
+.empty-state-subtitle strong {
+    color: #0f172a;
+}
+
+/* Action Buttons */
+.empty-state-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.btn-empty-primary {
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    color: #fff;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 16px rgba(16,185,129,0.25);
+}
+
+.btn-empty-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(16,185,129,0.35);
+    color: #fff;
+}
+
+.btn-empty-secondary {
+    background: #fff;
+    color: #0f172a;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid #e2e8f0;
+}
+
+.btn-empty-secondary:hover {
+    background: #f8fafc;
+    border-color: #10b981;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+/* Quick Tips */
+.empty-state-tips {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.empty-state-tips .tip-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.empty-state-tips .tip-icon {
+    font-size: 18px;
+}
+
+.empty-state-tips .tip-text {
+    font-weight: 500;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+    .empty-state-container {
+        padding: 30px 20px;
+    }
+
+    .empty-state-title {
+        font-size: 22px;
+    }
+
+    .empty-state-subtitle {
+        font-size: 14px;
+    }
+
+    .empty-state-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-empty-primary,
+    .btn-empty-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .empty-state-tips {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+}
+
+</style>
+
 {% endblock %}
