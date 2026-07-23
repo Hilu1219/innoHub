@@ -1,18 +1,30 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div style="max-width: 500px; margin: 50px auto; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
-    <h1 style="text-align: center; margin-bottom: 20px;">Edit Profile</h1>
-    
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        
-        {{ form.as_p }}
-        
-        <div style="margin-top: 20px; text-align: center;">
-            <button type="submit" style="background: #28a745; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">Save Changes</button>
-            <a href="/users/profile/" style="background: #6c757d; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block; margin-left: 10px;">Cancel</a>
+<div class="form-card">
+    <div class="card-modern shadow-hover">
+        <div class="card-body p-4 p-md-5">
+            <div class="text-center mb-4">
+                <h1 class="page-title justify-content-center mb-2" style="font-size: 24px;">
+                    <i class="fas fa-user-edit me-2" style="color: var(--mint-teal);"></i>Edit Profile
+                </h1>
+                <p class="page-subtitle">Update your personal and professional details</p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <div class="form-actions mt-4 pt-3 border-top">
+                    <button type="submit" class="btn btn-success-custom">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <a href="/users/profile/" class="btn btn-secondary-modern">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
         </div>
-    </form>
+    </div>
 </div>
 {% endblock %}
