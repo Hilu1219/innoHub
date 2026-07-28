@@ -4,25 +4,25 @@
 {% block content %}
 <!-- Hero Section -->
 <section class="hero-section text-center">
-    <div class="container">
+    <div class="container-fluid">
         <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <div class="mb-4">
-                    <i class="fas fa-rocket" style="font-size: 60px; color: #00d2ff;"></i>
+            <div class="col-lg-10">
+                <div class="hero-logo">
+                    <img src="{% static 'images/mint-logo.png' %}" alt="Ministry of Innovation and Technology">
                 </div>
                 <h1>Welcome to <span class="highlight">InnoHub</span></h1>
-                <p class="subtitle">Where Innovation Meets Collaboration — Connect, Solve, and Grow Together</p>
-                <div class="mt-4">
+                <p class="subtitle">National Innovation Platform — Empowering Startups, Innovators, and Mentors across Ethiopia</p>
+                <div class="mt-4 btn-group-modern justify-content-center">
                     {% if user.is_authenticated %}
-                        <a href="/dashboard/" class="btn btn-primary-custom me-2">
-                            <i class="fas fa-chart-pie me-2"></i> Go to Dashboard
+                        <a href="/dashboard/" class="btn btn-primary-custom">
+                            <i class="fas fa-chart-pie"></i> Go to Dashboard
                         </a>
                     {% else %}
-                        <a href="/users/register/" class="btn btn-primary-custom me-2">
-                            <i class="fas fa-user-plus me-2"></i> Get Started
+                        <a href="/users/register/" class="btn btn-primary-custom">
+                            <i class="fas fa-user-plus"></i> Get Started
                         </a>
                         <a href="/challenges/" class="btn btn-success-custom">
-                            <i class="fas fa-tasks me-2"></i> Browse Challenges
+                            <i class="fas fa-tasks"></i> Browse Challenges
                         </a>
                     {% endif %}
                 </div>
@@ -32,66 +32,72 @@
 </section>
 
 <!-- Stats Section -->
-<section class="container mb-5">
+<section class="gap-section">
     <div class="row g-4">
         <div class="col-md-3 col-sm-6">
             <div class="stat-card">
-                <div class="icon"><i class="fas fa-users text-primary"></i></div>
-                <div class="number">{{ total_users }}</div>
-                <div class="label">Total Users</div>
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <div>
+                    <div class="number">{{ total_users }}</div>
+                    <div class="label">Total Users</div>
+                </div>
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="stat-card" style="border-left-color: #00b894;">
-                <div class="icon"><i class="fas fa-tasks text-success"></i></div>
-                <div class="number">{{ total_challenges }}</div>
-                <div class="label">Challenges</div>
+            <div class="stat-card stat-success">
+                <div class="icon"><i class="fas fa-tasks"></i></div>
+                <div>
+                    <div class="number">{{ total_challenges }}</div>
+                    <div class="label">Challenges</div>
+                </div>
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="stat-card" style="border-left-color: #fdcb6e;">
-                <div class="icon"><i class="fas fa-lightbulb text-warning"></i></div>
-                <div class="number">{{ total_solutions }}</div>
-                <div class="label">Solutions</div>
+            <div class="stat-card stat-warning">
+                <div class="icon"><i class="fas fa-lightbulb"></i></div>
+                <div>
+                    <div class="number">{{ total_solutions }}</div>
+                    <div class="label">Solutions</div>
+                </div>
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="stat-card" style="border-left-color: #e17055;">
-                <div class="icon"><i class="fas fa-star text-danger"></i></div>
-                <div class="number">0</div>
-                <div class="label">Collaborations</div>
+            <div class="stat-card stat-danger">
+                <div class="icon"><i class="fas fa-star"></i></div>
+                <div>
+                    <div class="number">0</div>
+                    <div class="label">Collaborations</div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Recent Challenges -->
-<section class="container mb-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold"><i class="fas fa-fire text-warning me-2"></i>Recent Challenges</h2>
-        <a href="/challenges/" class="btn btn-outline-primary">View All <i class="fas fa-arrow-right ms-2"></i></a>
+<section class="gap-section">
+    <div class="page-header-row mb-4">
+        <h2 class="section-title"><i class="fas fa-fire text-warning me-2"></i>Recent Challenges</h2>
+        <a href="/challenges/" class="btn btn-outline-modern btn-sm-modern">View All <i class="fas fa-arrow-right ms-1"></i></a>
     </div>
-    
+
     <div class="row g-4">
         {% if recent_challenges %}
             {% for challenge in recent_challenges %}
                 <div class="col-md-4">
                     <div class="card card-hover h-100">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="badge bg-primary">{{ challenge.get_category_display }}</span>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="badge-modern badge-primary">{{ challenge.get_category_display }}</span>
                                 <small class="text-muted"><i class="far fa-clock me-1"></i>{{ challenge.deadline|timeuntil }} left</small>
                             </div>
-                            <h5 class="card-title fw-bold">{{ challenge.title|truncatechars:40 }}</h5>
-                            <p class="card-text text-muted">{{ challenge.description|truncatewords:15 }}</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <div>
-                                    <small class="text-muted">
-                                        <i class="fas fa-building me-1"></i>
-                                        {{ challenge.startup.company_name|default:challenge.startup.username }}
-                                    </small>
-                                </div>
-                                <a href="/challenges/{{ challenge.id }}/" class="btn btn-sm btn-primary">View Details</a>
+                            <h5 class="fw-bold mb-2 text-primary" style="font-size: 17px; line-height: 1.35;">{{ challenge.title|truncatechars:45 }}</h5>
+                            <p class="text-muted small mb-3 flex-grow-1" style="line-height: 1.6;">{{ challenge.description|truncatewords:16 }}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
+                                <small class="text-muted font-weight-500">
+                                    <i class="fas fa-building me-1 text-teal"></i>
+                                    {{ challenge.startup.company_name|default:challenge.startup.username }}
+                                </small>
+                                <a href="/challenges/{{ challenge.id }}/" class="btn btn-primary-custom btn-sm-modern">Details</a>
                             </div>
                         </div>
                     </div>
@@ -99,13 +105,13 @@
             {% endfor %}
         {% else %}
             <div class="col-12">
-                <div class="card">
-                    <div class="card-body text-center py-5">
-                        <i class="fas fa-tasks fa-3x text-muted mb-3"></i>
+                <div class="card-modern">
+                    <div class="empty-state">
+                        <i class="fas fa-tasks d-block"></i>
                         <h5>No Challenges Available</h5>
-                        <p class="text-muted">Be the first to post a challenge!</p>
+                        <p>Be the first to post a challenge!</p>
                         {% if user.is_authenticated and user.is_startup %}
-                            <a href="/challenges/create/" class="btn btn-success">Create Challenge</a>
+                            <a href="/challenges/create/" class="btn btn-success-custom">Create Challenge</a>
                         {% endif %}
                     </div>
                 </div>
@@ -115,59 +121,64 @@
 </section>
 
 <!-- How It Works -->
-<section class="container mb-5">
-    <h2 class="text-center fw-bold mb-5"><i class="fas fa-cogs text-primary me-2"></i>How It Works</h2>
+<section class="gap-section">
+    <div class="text-center mb-5">
+        <h2 class="section-title justify-content-center mb-2">
+            <i class="fas fa-cogs me-2" style="color: var(--mint-teal);"></i>How It Works
+        </h2>
+        <p class="text-muted">Simple process to foster innovation and drive real solutions</p>
+    </div>
     <div class="row g-4 text-center">
         <div class="col-md-4">
-            <div class="card card-hover h-100 p-4">
-                <div class="mb-3">
-                    <i class="fas fa-building" style="font-size: 48px; color: #00d2ff;"></i>
+            <div class="card card-hover h-100">
+                <div class="card-body p-4">
+                    <div class="how-it-works-icon"><i class="fas fa-building"></i></div>
+                    <h5 class="fw-bold">1. Startups Post</h5>
+                    <p class="text-muted mb-0">Share your business challenges and technical bottlenecks for national talent to solve.</p>
                 </div>
-                <h5 class="fw-bold">1. Startups Post</h5>
-                <p class="text-muted">Share your challenges and problems. Describe what you need solved.</p>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card card-hover h-100 p-4">
-                <div class="mb-3">
-                    <i class="fas fa-lightbulb" style="font-size: 48px; color: #fdcb6e;"></i>
+            <div class="card card-hover h-100">
+                <div class="card-body p-4">
+                    <div class="how-it-works-icon icon-warning"><i class="fas fa-lightbulb"></i></div>
+                    <h5 class="fw-bold">2. Innovators Solve</h5>
+                    <p class="text-muted mb-0">Browse open challenges and submit groundbreaking solutions to real industry problems.</p>
                 </div>
-                <h5 class="fw-bold">2. Innovators Solve</h5>
-                <p class="text-muted">Browse challenges and submit your innovative solutions.</p>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card card-hover h-100 p-4">
-                <div class="mb-3">
-                    <i class="fas fa-star" style="font-size: 48px; color: #e17055;"></i>
+            <div class="card card-hover h-100">
+                <div class="card-body p-4">
+                    <div class="how-it-works-icon icon-danger"><i class="fas fa-star"></i></div>
+                    <h5 class="fw-bold">3. Mentors Validate</h5>
+                    <p class="text-muted mb-0">Expert mentors review submissions, rate technical feasibility, and guide winning ideas.</p>
                 </div>
-                <h5 class="fw-bold">3. Mentors Validate</h5>
-                <p class="text-muted">Review solutions, provide ratings, and help select the best.</p>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Call to Action -->
-<section class="container mb-5">
-    <div class="card bg-primary text-white p-5 text-center" style="background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%); border: none; border-radius: 20px;">
-        <h3 class="fw-bold">Ready to Make an Impact?</h3>
-        <p class="mb-4">Join thousands of innovators, startups, and mentors on InnoHub</p>
+<section class="gap-section">
+    <div class="cta-banner">
+        <h3>Ready to Make an Impact?</h3>
+        <p>Join thousands of innovators, startups, and mentors on InnoHub today.</p>
         {% if not user.is_authenticated %}
-            <div>
-                <a href="/users/register/" class="btn btn-light btn-lg me-2">
+            <div class="btn-group-modern justify-content-center">
+                <a href="/users/register/" class="btn btn-light btn-lg font-weight-600">
                     <i class="fas fa-user-plus me-2"></i> Get Started
                 </a>
-                <a href="/users/login/" class="btn btn-outline-light btn-lg">
+                <a href="/users/login/" class="btn btn-outline-light btn-lg font-weight-600">
                     <i class="fas fa-sign-in-alt me-2"></i> Login
                 </a>
             </div>
         {% else %}
-            <div>
-                <a href="/challenges/" class="btn btn-light btn-lg me-2">
+            <div class="btn-group-modern justify-content-center">
+                <a href="/challenges/" class="btn btn-light btn-lg font-weight-600">
                     <i class="fas fa-tasks me-2"></i> Explore Challenges
                 </a>
-                <a href="/dashboard/" class="btn btn-outline-light btn-lg">
+                <a href="/dashboard/" class="btn btn-outline-light btn-lg font-weight-600">
                     <i class="fas fa-chart-pie me-2"></i> Dashboard
                 </a>
             </div>
