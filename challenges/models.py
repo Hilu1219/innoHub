@@ -30,15 +30,17 @@ class Challenge(models.Model):
     def is_expired(self):
         return timezone.now() > self.deadline
 
+
 class Solution(models.Model):
     challenge = models.ForeignKey(Challenge, on_delete=models.CASCADE, related_name='solutions')
     innovator = models.ForeignKey(User, on_delete=models.CASCADE, related_name='solutions')
     title = models.CharField(max_length=200)
     description = models.TextField()
     file = models.FileField(upload_to='solutions/', blank=True, null=True)
-    submitted_at = models.DateTimeField(auto_now_add=True)
     is_approved = models.BooleanField(default=False)
+    is_selected = models.BooleanField(default=False)  # ✅ ADD THIS
     views = models.IntegerField(default=0)
+    submitted_at = models.DateTimeField(auto_now_add=True)
     
     def __str__(self):
         return f"{self.title} - {self.innovator.username}"
@@ -48,6 +50,7 @@ class Solution(models.Model):
         if ratings:
             return sum(r.score for r in ratings) / len(ratings)
         return 0
+
 
 class Rating(models.Model):
     solution = models.ForeignKey(Solution, on_delete=models.CASCADE, related_name='ratings')
@@ -61,6 +64,7 @@ class Rating(models.Model):
     
     def __str__(self):
         return f"{self.mentor.username} - {self.solution.title}: {self.score}"
+
 
 class Collaboration(models.Model):
     STATUS_CHOICES = (

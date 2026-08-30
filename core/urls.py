@@ -8,8 +8,6 @@ urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
     path('about/', views.about, name='about'),
     path('contact/', views.contact, name='contact'),
-]
-from django.views.generic import RedirectView
-urlpatterns += [
-    path('dashboard/', RedirectView.as_view(url='/dashboard/', permanent=True), name='dashboard'),
+    path('invite-mentor/', views.invite_mentor, name='invite_mentor'),
+    path('send-invite/<int:mentor_id>/', views.send_invite, name='send_invite'),
 ]

@@ -7,26 +7,24 @@
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Font: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         /* ============================================================
-           UNIFIED BRAND COLOR SYSTEM
+           MINISTRY OF INNOVATION COLOR SCHEME — ALL BLUE
            ============================================================ */
         :root {
-            /* Primary Brand Color */
-            --primary: #10b981;
-            --primary-light: #d1fae5;
-            --primary-dark: #059669;
-            --primary-gradient: linear-gradient(135deg, #10b981, #06b6d4);
+            /* Primary Brand Color — Light Blue (Ministry) */
+            --primary: #4A90D9;
+            --primary-light: #D6E8F7;
+            --primary-dark: #2C5F8A;
+            --primary-gradient: linear-gradient(135deg, #4A90D9, #2C5F8A);
             
-            /* Secondary Color */
-            --secondary: #0f172a;
-            --secondary-light: #1e293b;
-            --secondary-dark: #020617;
+            /* Secondary Color — Dark Navy */
+            --secondary: #1a2a6c;
+            --secondary-light: #2a3a7c;
+            --secondary-dark: #0a1a4c;
             
             /* Neutrals */
             --neutral-50: #f8fafc;
@@ -40,15 +38,15 @@
             --neutral-800: #1e293b;
             --neutral-900: #0f172a;
             
-            /* Accent (Rare Usage) */
+            /* Accent Colors */
             --accent-warning: #f97316;
-            --accent-success: #10b981;
+            --accent-success: #4A90D9;
             --accent-danger: #ef4444;
             
-            /* Shadows */
-            --shadow-sm: 0 1px 3px rgba(15,23,42,0.06);
-            --shadow-md: 0 4px 20px rgba(15,23,42,0.08);
-            --shadow-lg: 0 10px 40px rgba(15,23,42,0.12);
+            /* Shadows — Blue Tint */
+            --shadow-sm: 0 1px 3px rgba(74,144,217,0.08);
+            --shadow-md: 0 4px 20px rgba(74,144,217,0.10);
+            --shadow-lg: 0 10px 40px rgba(74,144,217,0.12);
             
             /* Radius */
             --radius-sm: 8px;
@@ -70,13 +68,13 @@
         }
 
         /* ============================================================
-           TOP NAVBAR — HORIZONTAL
+           TOP NAVBAR
            ============================================================ */
         .navbar-custom {
             background: var(--secondary);
             padding: 0 24px;
             min-height: 72px;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+            box-shadow: 0 2px 20px rgba(26,42,108,0.15);
             position: sticky;
             top: 0;
             z-index: 1040;
@@ -133,8 +131,6 @@
             gap: 8px;
         }
 
-        .navbar-custom .nav-link i { font-size: 15px; }
-
         .navbar-custom .nav-link:hover {
             color: #fff !important;
             background: rgba(255,255,255,0.06);
@@ -142,12 +138,12 @@
 
         .navbar-custom .nav-link.active {
             color: #fff !important;
-            background: rgba(16,185,129,0.15);
+            background: rgba(74,144,217,0.15);
         }
 
-        .navbar-custom .nav-link.active i { color: var(--primary); }
-
-        /* User Profile */
+        /* ============================================================
+           USER PROFILE
+           ============================================================ */
         .nav-user {
             display: flex;
             align-items: center;
@@ -178,9 +174,10 @@
         .nav-user .info { line-height: 1.3; }
         .nav-user .info .name { font-size: 13px; font-weight: 600; color: #fff; }
         .nav-user .info .role { font-size: 10px; color: rgba(255,255,255,0.5); }
-        .nav-user .info .role i { color: var(--primary); margin-right: 3px; }
 
-        /* Buttons */
+        /* ============================================================
+           BUTTONS
+           ============================================================ */
         .btn-login {
             color: rgba(255,255,255,0.7) !important;
             padding: 8px 18px !important;
@@ -200,7 +197,7 @@
 
         .btn-register:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(16,185,129,0.35);
+            box-shadow: 0 8px 24px rgba(74,144,217,0.35);
         }
 
         .btn-logout {
@@ -217,7 +214,9 @@
             color: #fff !important;
         }
 
-        /* Dropdown */
+        /* ============================================================
+           DROPDOWN
+           ============================================================ */
         .dropdown-menu-custom {
             background: var(--secondary);
             border: 1px solid rgba(255,255,255,0.06);
@@ -243,7 +242,6 @@
             color: #fff;
         }
 
-        .dropdown-menu-custom .dropdown-item i { width: 18px; font-size: 14px; }
         .dropdown-menu-custom .dropdown-item .text-danger { color: #f87171 !important; }
         .dropdown-divider-custom { border-color: rgba(255,255,255,0.06); margin: 6px 0; }
 
@@ -257,7 +255,6 @@
             width: 100%;
         }
 
-        /* Top Bar */
         .topbar {
             display: flex;
             justify-content: space-between;
@@ -315,7 +312,9 @@
             border: 2px solid #fff;
         }
 
-        /* Footer */
+        /* ============================================================
+           FOOTER
+           ============================================================ */
         .footer-text {
             margin-top: 40px;
             padding-top: 20px;
@@ -350,7 +349,7 @@
         }
 
         /* ============================================================
-           UTILITY
+           UTILITY CLASSES — ALL BLUE
            ============================================================ */
         .text-primary-custom { color: var(--primary) !important; }
         .bg-primary-custom { background: var(--primary) !important; }
@@ -372,7 +371,7 @@
 
         .btn-primary-custom:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 32px rgba(16,185,129,0.35);
+            box-shadow: 0 12px 32px rgba(74,144,217,0.35);
             color: #fff;
         }
 
@@ -412,7 +411,7 @@
 
         .badge-custom {
             background: var(--primary-light);
-            color: var(--primary);
+            color: var(--primary-dark);
             padding: 4px 14px;
             border-radius: 50px;
             font-size: 11px;
@@ -424,16 +423,59 @@
             border-radius: var(--radius-md);
             padding: 14px 20px;
         }
+
+        /* ============================================================
+           SECTION DIVIDER
+           ============================================================ */
+        .section-divider .divider-icon {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary-light);
+        }
+
+        .section-divider .divider-line {
+            background: linear-gradient(90deg, transparent, var(--primary-light), transparent);
+        }
+
+        /* ============================================================
+           EMPTY STATE
+           ============================================================ */
+        .empty-state-container {
+            border-color: var(--primary-light) !important;
+            background: linear-gradient(135deg, #f0f7ff, #e8f4fd);
+        }
+
+        /* ============================================================
+           STAT CARDS
+           ============================================================ */
+        .stat-card {
+            border-left-color: var(--primary) !important;
+        }
+
+        .stat-card .stat-icon {
+            background: rgba(74,144,217,0.12) !important;
+            color: var(--primary) !important;
+        }
+
+        .stat-card .stat-trend.up {
+            color: var(--primary) !important;
+        }
+
+        /* ============================================================
+           QUICK ACTION BUTTONS
+           ============================================================ */
+        .quick-action-btn:hover {
+            background: var(--primary) !important;
+        }
     </style>
 </head>
 <body>
 
 <!-- ============================================================
-   TOP NAVBAR — HORIZONTAL
+   TOP NAVBAR — ICONS REMOVED
    ============================================================ -->
 <nav class="navbar navbar-expand-lg navbar-custom">
     <div class="container-fluid">
-        <!-- Brand with Ministry Logo -->
         <a class="navbar-brand" href="{% url 'core:home' %}">
             <img src="/static/images/ministry-logo.png" alt="Ministry of Innovation" height="45">
             <div class="brand-text">
@@ -444,87 +486,71 @@
             </div>
         </a>
 
-        <!-- Toggler -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span style="color:#fff;font-size:24px;"><i class="fas fa-bars"></i></span>
+            <span style="color:#fff;font-size:24px;">☰</span>
         </button>
 
-        <!-- Nav Links -->
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-lg-center">
-
-                <!-- Home -->
                 <li class="nav-item">
                     <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'core:home' %}">
-                        <i class="fas fa-home"></i> Home
+                        Home
                     </a>
                 </li>
-
-                <!-- Challenges -->
                 <li class="nav-item">
                     <a class="nav-link {% if '/challenges' in request.path and '/my' not in request.path %}active{% endif %}" href="{% url 'challenges:list' %}">
-                        <i class="fas fa-tasks"></i> Challenges
+                        Challenges
                     </a>
                 </li>
-
                 {% if user.is_authenticated %}
-                    <!-- Dashboard -->
                     <li class="nav-item">
                         <a class="nav-link {% if '/dashboard' in request.path %}active{% endif %}" href="{% url 'core:dashboard' %}">
-                            <i class="fas fa-chart-pie"></i> Dashboard
+                            Dashboard
                         </a>
                     </li>
-
                     {% if user.is_startup %}
                     <li class="nav-item">
                         <a class="nav-link {% if '/challenges/my' in request.path %}active{% endif %}" href="{% url 'challenges:my_challenges' %}">
-                            <i class="fas fa-folder-open"></i> My Challenges
+                            My Challenges
                         </a>
                     </li>
                     {% endif %}
-
                     {% if user.is_innovator %}
                     <li class="nav-item">
                         <a class="nav-link {% if '/challenges/my-solutions' in request.path %}active{% endif %}" href="{% url 'challenges:my_solutions' %}">
-                            <i class="fas fa-lightbulb"></i> My Solutions
+                            My Solutions
                         </a>
                     </li>
                     {% endif %}
-
-                    <!-- User Dropdown -->
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
                             <div class="nav-user">
                                 <div class="avatar">{{ user.username|first|upper }}</div>
                                 <div class="info">
                                     <div class="name">{{ user.username }}</div>
-                                    <div class="role"><i class="fas fa-user-tag"></i>{{ user.get_role_display }}</div>
+                                    <div class="role">👤 {{ user.get_role_display }}</div>
                                 </div>
                             </div>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-custom dropdown-menu-end">
-                            <li><a class="dropdown-item" href="{% url 'users:profile' %}"><i class="fas fa-user"></i> Profile</a></li>
-                            <li><a class="dropdown-item" href="{% url 'users:edit_profile' %}"><i class="fas fa-sliders-h"></i> Settings</a></li>
+                            <li><a class="dropdown-item" href="{% url 'users:profile' %}">👤 Profile</a></li>
+                            <li><a class="dropdown-item" href="{% url 'users:edit_profile' %}">⚙️ Settings</a></li>
                             <li><hr class="dropdown-divider-custom"></li>
-                            <li><a class="dropdown-item" href="{% url 'users:logout' %}"><i class="fas fa-sign-out-alt text-danger"></i> <span class="text-danger">Logout</span></a></li>
+                            <li><a class="dropdown-item" href="{% url 'users:logout' %}">🚪 <span class="text-danger">Logout</span></a></li>
                         </ul>
                     </li>
-
                 {% else %}
-                    <!-- Login -->
                     <li class="nav-item">
                         <a class="btn-login" href="{% url 'users:login' %}">
-                            <i class="fas fa-sign-in-alt"></i> Login
+                             Login
                         </a>
                     </li>
-                    <!-- Register -->
                     <li class="nav-item">
                         <a class="btn-register" href="{% url 'users:register' %}">
-                            <i class="fas fa-user-plus"></i> Register
+                             Register
                         </a>
                     </li>
                 {% endif %}
-
             </ul>
         </div>
     </div>
@@ -535,35 +561,74 @@
    ============================================================ -->
 <main class="main-content">
 
-    <!-- Top Bar -->
     <div class="topbar">
         <div class="page">
             <h4>{% block page_title %}Overview{% endblock %}</h4>
             <p>{% block page_subtitle %}Manage your innovation journey{% endblock %}</p>
         </div>
         <div class="actions">
-            <button class="btn-notif" title="Notifications">
-                <i class="fas fa-bell"></i>
-                <span class="dot"></span>
-            </button>
+            <div style="position: relative; display: inline-block;">
+                <button class="btn-notif" onclick="toggleNotifications()" title="Notifications">
+                    🔔
+                    <span class="dot"></span>
+                </button>
+                <div id="notificationDropdown" style="display: none; position: absolute; top: 50px; right: 0; width: 320px; background: #fff; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); z-index: 1050; overflow: hidden; border: 1px solid #f1f5f9;">
+                    <div style="padding: 16px 20px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 700; color: #0f172a; font-size: 15px;">Notifications</span>
+                        <span style="font-size: 11px; color: var(--primary); font-weight: 600; cursor: pointer;">Mark all as read</span>
+                    </div>
+                    <div style="padding: 8px 0; max-height: 300px; overflow-y: auto;">
+                        <div style="padding: 12px 20px; border-bottom: 1px solid #f8fafc; display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                                ✅
+                            </div>
+                            <div>
+                                <div style="font-size: 13px; font-weight: 500; color: #0f172a;">Welcome to InnoHub!</div>
+                                <div style="font-size: 11px; color: #94a3b8;">Start your innovation journey</div>
+                            </div>
+                            <span style="font-size: 10px; color: #94a3b8; margin-left: auto;">Now</span>
+                        </div>
+                        <div style="padding: 12px 20px; border-bottom: 1px solid #f8fafc; display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #fef3c7; display: flex; align-items: center; justify-content: center; color: #f59e0b;">
+                                
+                            </div>
+                            <div>
+                                <div style="font-size: 13px; font-weight: 500; color: #0f172a;">New challenge posted</div>
+                                <div style="font-size: 11px; color: #94a3b8;">AI-Powered Healthcare App</div>
+                            </div>
+                            <span style="font-size: 10px; color: #94a3b8; margin-left: auto;">2h ago</span>
+                        </div>
+                        <div style="padding: 12px 20px; display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #dbeafe; display: flex; align-items: center; justify-content: center; color: #3b82f6;">
+                                
+                            </div>
+                            <div>
+                                <div style="font-size: 13px; font-weight: 500; color: #0f172a;">New rating received</div>
+                                <div style="font-size: 11px; color: #94a3b8;">4.5/5 on your solution</div>
+                            </div>
+                            <span style="font-size: 10px; color: #94a3b8; margin-left: auto;">1d ago</span>
+                        </div>
+                    </div>
+                    <div style="padding: 12px 20px; border-top: 1px solid #f1f5f9; text-align: center;">
+                        <a href="#" style="font-size: 13px; color: var(--primary); font-weight: 600; text-decoration: none;">View all notifications</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Messages -->
     {% if messages %}
         {% for message in messages %}
         <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags == 'success' %}success{% else %}{{ message.tags }}{% endif %} alert-custom alert-dismissible fade show" role="alert">
-            <i class="fas fa-{% if message.tags == 'error' %}exclamation-circle{% elif message.tags == 'success' %}check-circle{% else %}info-circle{% endif %} me-2"></i>
+            {% if message.tags == 'error' %}⚠️{% elif message.tags == 'success' %}✅{% else %}ℹ️{% endif %}
             {{ message }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
         {% endfor %}
     {% endif %}
 
-    <!-- Content -->
     {% block content %}{% endblock %}
 
-    <!-- Footer -->
     <div class="footer-text">
         &copy; 2026 <a href="#">InnoHub</a> — Ministry of Innovation & Technology
     </div>
@@ -571,5 +636,237 @@
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ============================================================
+   NOTIFICATIONS
+   ============================================================ -->
+<script>
+    function toggleNotifications() {
+        var dropdown = document.getElementById('notificationDropdown');
+        if (dropdown.style.display === 'none' || dropdown.style.display === '') {
+            dropdown.style.display = 'block';
+        } else {
+            dropdown.style.display = 'none';
+        }
+    }
+
+    document.addEventListener('click', function(event) {
+        var dropdown = document.getElementById('notificationDropdown');
+        var btn = document.querySelector('.btn-notif');
+        if (dropdown && btn) {
+            if (!dropdown.contains(event.target) && !btn.contains(event.target)) {
+                dropdown.style.display = 'none';
+            }
+        }
+    });
+</script>
+
+<!-- ============================================================
+   AI CHATBOT WIDGET — ALL BLUE
+   ============================================================ -->
+
+<!-- Chatbot Toggle Button -->
+<button id="chatbotToggle" onclick="toggleChatbot()" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; background: var(--primary-gradient); border: none; color: #fff; font-size: 28px; cursor: pointer; box-shadow: 0 8px 30px rgba(74,144,217,0.4); z-index: 1000; transition: all 0.3s;">
+    🤖
+</button>
+
+<!-- Chatbot Window -->
+<div id="chatbotWindow" style="display: none; position: fixed; bottom: 100px; right: 30px; width: 380px; max-height: 520px; background: #ffffff; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); z-index: 999; overflow: hidden; border: 1px solid #f1f5f9; flex-direction: column;">
+
+    <!-- Chatbot Header -->
+    <div style="padding: 16px 20px; background: var(--secondary); color: #fff; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(74,144,217,0.2); display: flex; align-items: center; justify-content: center;">
+                🤖
+            </div>
+            <div>
+                <div style="font-weight: 700; font-size: 14px;">InnoHub AI</div>
+                <div style="font-size: 11px; color: rgba(255,255,255,0.6);">Online • Ready to help</div>
+            </div>
+        </div>
+        <button onclick="closeChatbot()" style="background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; opacity: 0.6;">
+            ✕
+        </button>
+    </div>
+
+    <!-- Chatbot Messages -->
+    <div id="chatbotMessages" style="padding: 16px 20px; flex: 1; overflow-y: auto; max-height: 350px; background: #f8fafc;">
+        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                🤖
+            </div>
+            <div style="background: #fff; padding: 10px 14px; border-radius: 12px 12px 12px 4px; max-width: 80%; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+                <p style="margin: 0; font-size: 13px; color: #0f172a; line-height: 1.5;">Hello!  I'm your InnoHub assistant. How can I help you today?</p>
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                🤖
+            </div>
+            <div style="background: #fff; padding: 10px 14px; border-radius: 12px 12px 12px 4px; max-width: 80%; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+                <p style="margin: 0; font-size: 13px; color: #0f172a; line-height: 1.5;">You can ask me about:<br>• Creating challenges<br>• Submitting solutions<br>• Rating innovations<br>• Platform features</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Replies -->
+    <div style="padding: 8px 16px; background: #f8fafc; display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid #f1f5f9;">
+        <button onclick="sendQuickReply('How do I create a challenge?')" style="padding: 6px 14px; border: 1px solid #e2e8f0; border-radius: 50px; background: #fff; font-size: 12px; cursor: pointer;">
+            Create Challenge
+        </button>
+        <button onclick="sendQuickReply('How do I submit a solution?')" style="padding: 6px 14px; border: 1px solid #e2e8f0; border-radius: 50px; background: #fff; font-size: 12px; cursor: pointer;">
+            Submit Solution
+        </button>
+        <button onclick="sendQuickReply('How do I rate a solution?')" style="padding: 6px 14px; border: 1px solid #e2e8f0; border-radius: 50px; background: #fff; font-size: 12px; cursor: pointer;">
+            Rate Solution
+        </button>
+        <button onclick="sendQuickReply('How do I register?')" style="padding: 6px 14px; border: 1px solid #e2e8f0; border-radius: 50px; background: #fff; font-size: 12px; cursor: pointer;">
+            Register
+        </button>
+    </div>
+
+    <!-- Chatbot Input -->
+    <div style="padding: 12px 16px; border-top: 1px solid #f1f5f9; display: flex; gap: 10px; background: #fff;">
+        <input id="chatbotInput" type="text" placeholder="Type your question..." style="flex: 1; padding: 10px 16px; border: 1.5px solid #e2e8f0; border-radius: 50px; font-size: 13px; outline: none; background: #f8fafc;">
+        <button onclick="sendChatbotMessage()" style="padding: 10px 18px; background: var(--primary-gradient); border: none; border-radius: 50px; color: #fff; cursor: pointer;">
+            📤
+        </button>
+    </div>
+</div>
+
+<!-- ============================================================
+   CHATBOT JAVASCRIPT
+   ============================================================ -->
+<script>
+    // ============================================================
+    // CHATBOT FUNCTIONS
+    // ============================================================
+
+    function openChatbot() {
+        var chatbotWindow = document.getElementById('chatbotWindow');
+        if (chatbotWindow) {
+            chatbotWindow.style.display = 'flex';
+            var messages = document.getElementById('chatbotMessages');
+            if (messages) {
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+    }
+
+    function closeChatbot() {
+        var chatbotWindow = document.getElementById('chatbotWindow');
+        if (chatbotWindow) {
+            chatbotWindow.style.display = 'none';
+        }
+    }
+
+    function toggleChatbot() {
+        var chatbotWindow = document.getElementById('chatbotWindow');
+        if (chatbotWindow) {
+            if (chatbotWindow.style.display === 'none' || chatbotWindow.style.display === '') {
+                chatbotWindow.style.display = 'flex';
+            } else {
+                chatbotWindow.style.display = 'none';
+            }
+        }
+    }
+
+    // ============================================================
+    // CHATBOT RESPONSES
+    // ============================================================
+
+    var botResponses = {
+        'create challenge': 'To create a challenge, login as a Startup, go to the Challenges page, and click "Post a Challenge". Fill in the details and submit!',
+        'submit solution': 'To submit a solution, login as an Innovator, browse challenges, click on a challenge, and click "Submit Solution". Upload your solution and submit!',
+        'rate solution': 'To rate a solution, login as a Mentor, go to a solution detail page, and click "Rate Solution". Select a score (1-5) and add your feedback!',
+        'register': 'Click on "Register" in the navigation bar. Fill in your details, choose your role (Startup, Innovator, or Mentor), and submit!',
+        'login': 'Click on "Login" in the navigation bar. Enter your username and password, then click Login!',
+        'default': "I'm here to help! You can ask me about creating challenges, submitting solutions, rating innovations, or any platform features."
+    };
+
+    function getBotResponse(message) {
+        var lowerMsg = message.toLowerCase();
+
+        if (lowerMsg.includes('create') && lowerMsg.includes('challenge')) {
+            return botResponses['create challenge'];
+        } else if (lowerMsg.includes('submit') && lowerMsg.includes('solution')) {
+            return botResponses['submit solution'];
+        } else if (lowerMsg.includes('rate') && lowerMsg.includes('solution')) {
+            return botResponses['rate solution'];
+        } else if (lowerMsg.includes('register') || lowerMsg.includes('sign up')) {
+            return botResponses['register'];
+        } else if (lowerMsg.includes('login') || lowerMsg.includes('sign in')) {
+            return botResponses['login'];
+        } else {
+            return botResponses['default'];
+        }
+    }
+
+    function sendChatbotMessage() {
+        var input = document.getElementById('chatbotInput');
+        var message = input.value.trim();
+        if (message === '') return;
+
+        addMessage('user', message);
+        input.value = '';
+
+        var response = getBotResponse(message);
+        setTimeout(function() {
+            addMessage('bot', response);
+        }, 500);
+    }
+
+    function sendQuickReply(message) {
+        var input = document.getElementById('chatbotInput');
+        if (input) {
+            input.value = message;
+            sendChatbotMessage();
+        }
+    }
+
+    function addMessage(type, text) {
+        var container = document.getElementById('chatbotMessages');
+        if (!container) return;
+
+        var msgDiv = document.createElement('div');
+        msgDiv.style.display = 'flex';
+        msgDiv.style.gap = '10px';
+        msgDiv.style.marginBottom = '12px';
+        msgDiv.style.justifyContent = type === 'user' ? 'flex-end' : 'flex-start';
+
+        if (type === 'bot') {
+            msgDiv.innerHTML = `
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    🤖
+                </div>
+                <div style="background: #fff; padding: 10px 14px; border-radius: 12px 12px 12px 4px; max-width: 80%; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+                    <p style="margin: 0; font-size: 13px; color: #0f172a; line-height: 1.5;">${text}</p>
+                </div>
+            `;
+        } else {
+            msgDiv.innerHTML = `
+                <div style="background: var(--primary-gradient); padding: 10px 14px; border-radius: 12px 12px 4px 12px; max-width: 80%;">
+                    <p style="margin: 0; font-size: 13px; color: #fff; line-height: 1.5;">${text}</p>
+                </div>
+            `;
+        }
+
+        container.appendChild(msgDiv);
+        container.scrollTop = container.scrollHeight;
+    }
+
+    // Enter key support
+    document.addEventListener('DOMContentLoaded', function() {
+        var input = document.getElementById('chatbotInput');
+        if (input) {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendChatbotMessage();
+                }
+            });
+        }
+    });
+</script>
+
 </body>
 </html>

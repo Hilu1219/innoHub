@@ -1,24 +1,230 @@
 {% extends 'base.html' %}
 
+{% block page_title %}My Profile{% endblock %}
+{% block page_subtitle %}View and manage your profile information{% endblock %}
+
 {% block content %}
-<div style="max-width: 600px; margin: 0 auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
-    <h1 style="text-align: center;">My Profile</h1>
+
+<div style="max-width: 800px; margin: 0 auto;">
     
-    <div style="margin-top: 20px;">
-        <p><strong>Username:</strong> {{ user.username }}</p>
-        <p><strong>Email:</strong> {{ user.email }}</p>
-        <p><strong>Role:</strong> {{ user.get_role_display }}</p>
-        {% if user.company_name %}
-            <p><strong>Company:</strong> {{ user.company_name }}</p>
-        {% endif %}
-        <p><strong>Bio:</strong> {{ user.bio|default:"No bio provided" }}</p>
-        {% if user.phone %}
-            <p><strong>Phone:</strong> {{ user.phone }}</p>
-        {% endif %}
+    <!-- ============================================================
+         PROFILE HEADER
+         ============================================================ -->
+    <div style="background: linear-gradient(135deg, #0f172a, #1e293b); border-radius: 20px; padding: 32px; margin-bottom: 24px; color: #fff; position: relative; overflow: hidden;">
+        
+        <!-- Decorative Elements -->
+        <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(16,185,129,0.05); border-radius: 50%;"></div>
+        <div style="position: absolute; bottom: -30px; left: -30px; width: 150px; height: 150px; background: rgba(6,182,212,0.05); border-radius: 50%;"></div>
+        
+        <div style="display: flex; align-items: center; gap: 24px; position: relative; z-index: 1; flex-wrap: wrap;">
+            
+            <!-- Avatar -->
+            <div style="position: relative;">
+                <div style="width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; color: #fff; border: 3px solid rgba(255,255,255,0.15);">
+                    {{ user.username|first|upper }}
+                </div>
+                <div style="position: absolute; bottom: 0; right: 0; width: 28px; height: 28px; border-radius: 50%; background: #10b981; border: 2px solid #fff; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-check" style="font-size: 12px; color: #fff;"></i>
+                </div>
+            </div>
+            
+            <!-- User Info -->
+            <div>
+                <h4 style="font-weight: 700; margin: 0; font-size: 22px; color: #fff;">
+                    {{ user.username }}
+                </h4>
+                <p style="margin: 4px 0 0; color: rgba(255,255,255,0.6); font-size: 14px;">
+                    <i class="fas fa-envelope" style="color: #10b981; margin-right: 6px;"></i>
+                    {{ user.email }}
+                </p>
+                <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+                    <span style="background: rgba(16,185,129,0.15); color: #10b981; padding: 4px 14px; border-radius: 50px; font-size: 12px; font-weight: 600; border: 1px solid rgba(16,185,129,0.15);">
+                        <i class="fas fa-user-tag"></i> {{ user.get_role_display }}
+                    </span>
+                    <span style="background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6); padding: 4px 14px; border-radius: 50px; font-size: 12px; border: 1px solid rgba(255,255,255,0.06);">
+                        <i class="fas fa-calendar-alt"></i> Joined {{ user.created_at|date:"M Y" }}
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Edit Button -->
+            <div style="margin-left: auto;">
+                <a href="{% url 'users:edit_profile' %}" style="background: rgba(255,255,255,0.08); color: #fff; padding: 10px 24px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 14px; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                    <i class="fas fa-user-edit"></i>
+                    Edit Profile
+                </a>
+            </div>
+            
+        </div>
     </div>
     
-    <div style="margin-top: 20px; text-align: center;">
-        <a href="/users/profile/edit/" style="background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">Edit Profile</a>
+    <!-- ============================================================
+         PROFILE DETAILS CARD
+         ============================================================ -->
+    <div style="background: #ffffff; border-radius: 20px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #f1f5f9;">
+        
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9;">
+            <div style="width: 40px; height: 40px; background: rgba(16,185,129,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-user" style="color: #10b981; font-size: 18px;"></i>
+            </div>
+            <div>
+                <h5 style="font-weight: 700; color: #0f172a; margin: 0; font-size: 16px;">Personal Information</h5>
+                <p style="margin: 0; color: #94a3b8; font-size: 12px;">Your profile details</p>
+            </div>
+        </div>
+        
+        <!-- Details Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            
+            <!-- Username -->
+            <div style="background: #f8fafc; border-radius: 12px; padding: 16px;">
+                <p style="margin: 0; font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
+                    <i class="fas fa-user" style="color: #10b981; margin-right: 4px;"></i>
+                    Username
+                </p>
+                <p style="margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #0f172a;">
+                    {{ user.username }}
+                </p>
+            </div>
+            
+            <!-- Email -->
+            <div style="background: #f8fafc; border-radius: 12px; padding: 16px;">
+                <p style="margin: 0; font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
+                    <i class="fas fa-envelope" style="color: #10b981; margin-right: 4px;"></i>
+                    Email Address
+                </p>
+                <p style="margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #0f172a;">
+                    {{ user.email }}
+                </p>
+            </div>
+            
+            <!-- Role -->
+            <div style="background: #f8fafc; border-radius: 12px; padding: 16px;">
+                <p style="margin: 0; font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
+                    <i class="fas fa-user-tag" style="color: #10b981; margin-right: 4px;"></i>
+                    Role
+                </p>
+                <p style="margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #0f172a;">
+                    <span style="background: {% if user.is_startup %}#d1fae5; color: #065f46;{% elif user.is_innovator %}#fef3c7; color: #92400e;{% else %}#dbeafe; color: #1e40af;{% endif %} padding: 2px 12px; border-radius: 50px; font-size: 12px;">
+                        {{ user.get_role_display }}
+                    </span>
+                </p>
+            </div>
+            
+            <!-- Phone -->
+            <div style="background: #f8fafc; border-radius: 12px; padding: 16px;">
+                <p style="margin: 0; font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
+                    <i class="fas fa-phone" style="color: #10b981; margin-right: 4px;"></i>
+                    Phone Number
+                </p>
+                <p style="margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #0f172a;">
+                    {{ user.phone|default:"Not provided" }}
+                </p>
+            </div>
+            
+            <!-- Company (Startup only) -->
+            {% if user.is_startup %}
+            <div style="background: #f8fafc; border-radius: 12px; padding: 16px;">
+                <p style="margin: 0; font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
+                    <i class="fas fa-building" style="color: #10b981; margin-right: 4px;"></i>
+                    Company Name
+                </p>
+                <p style="margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #0f172a;">
+                    {{ user.company_name|default:"Not provided" }}
+                </p>
+            </div>
+            {% endif %}
+            
+            <!-- Member Since -->
+            <div style="background: #f8fafc; border-radius: 12px; padding: 16px;">
+                <p style="margin: 0; font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
+                    <i class="fas fa-calendar-alt" style="color: #10b981; margin-right: 4px;"></i>
+                    Member Since
+                </p>
+                <p style="margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #0f172a;">
+                    {{ user.created_at|date:"F d, Y" }}
+                </p>
+            </div>
+            
+        </div>
+        
+        <!-- Bio Section -->
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid #f1f5f9;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                <i class="fas fa-align-left" style="color: #10b981;"></i>
+                <h6 style="font-weight: 600; color: #0f172a; margin: 0; font-size: 14px;">Bio</h6>
+            </div>
+            <div style="background: #f8fafc; border-radius: 12px; padding: 16px;">
+                <p style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6;">
+                    {{ user.bio|default:"No bio provided yet. Tell others about yourself!" }}
+                </p>
+            </div>
+        </div>
+        
     </div>
+    
+    <!-- ============================================================
+         QUICK ACTIONS
+         ============================================================ -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 24px;">
+        
+        <a href="{% url 'users:edit_profile' %}" style="background: #ffffff; border-radius: 16px; padding: 20px; text-align: center; text-decoration: none; border: 1px solid #f1f5f9; transition: all 0.3s;">
+            <div style="width: 40px; height: 40px; background: rgba(16,185,129,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                <i class="fas fa-user-edit" style="color: #10b981; font-size: 18px;"></i>
+            </div>
+            <h6 style="font-weight: 600; color: #0f172a; margin: 0; font-size: 13px;">Edit Profile</h6>
+            <p style="margin: 0; color: #94a3b8; font-size: 11px;">Update your information</p>
+        </a>
+        
+        <a href="{% url 'core:dashboard' %}" style="background: #ffffff; border-radius: 16px; padding: 20px; text-align: center; text-decoration: none; border: 1px solid #f1f5f9; transition: all 0.3s;">
+            <div style="width: 40px; height: 40px; background: rgba(251,191,36,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                <i class="fas fa-chart-pie" style="color: #fbbf24; font-size: 18px;"></i>
+            </div>
+            <h6 style="font-weight: 600; color: #0f172a; margin: 0; font-size: 13px;">Dashboard</h6>
+            <p style="margin: 0; color: #94a3b8; font-size: 11px;">View your activity</p>
+        </a>
+        
+        <a href="{% url 'challenges:list' %}" style="background: #ffffff; border-radius: 16px; padding: 20px; text-align: center; text-decoration: none; border: 1px solid #f1f5f9; transition: all 0.3s;">
+            <div style="width: 40px; height: 40px; background: rgba(139,92,246,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                <i class="fas fa-tasks" style="color: #8b5cf6; font-size: 18px;"></i>
+            </div>
+            <h6 style="font-weight: 600; color: #0f172a; margin: 0; font-size: 13px;">Challenges</h6>
+            <p style="margin: 0; color: #94a3b8; font-size: 11px;">Browse challenges</p>
+        </a>
+        
+    </div>
+    
 </div>
+
+<!-- ============================================================
+     STYLES
+     ============================================================ -->
+<style>
+    /* Hover Effects */
+    div[style*="grid-template-columns: 1fr 1fr 1fr"] a:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        div[style*="grid-template-columns: 1fr 1fr"] {
+            grid-template-columns: 1fr !important;
+        }
+        
+        div[style*="grid-template-columns: 1fr 1fr 1fr"] {
+            grid-template-columns: 1fr !important;
+        }
+        
+        .profile-header {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .profile-header .ml-auto {
+            margin-left: 0 !important;
+        }
+    }
+</style>
+
 {% endblock %}

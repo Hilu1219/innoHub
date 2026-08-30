@@ -1,81 +1,207 @@
 {% extends 'base.html' %}
 
+{% block page_title %}Register{% endblock %}
+{% block page_subtitle %}Create your account to get started{% endblock %}
+
 {% block content %}
-<div style="max-width: 500px; margin: 50px auto; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
-    <h2 style="text-align: center; margin-bottom: 30px;">Register for InnoHub</h2>
+
+<div style="max-width: 520px; margin: 40px auto;">
     
-    <form method="post">
-        {% csrf_token %}
+    <div style="background: #ffffff; border-radius: 20px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #f1f5f9;">
         
-        {% if form.non_field_errors %}
-            <div style="background: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
-                {{ form.non_field_errors }}
+        <!-- Header -->
+        <div style="text-align: center; margin-bottom: 28px;">
+            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #4A90D9, #2C5F8A); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                <i class="fas fa-user-plus" style="font-size: 24px; color: #fff;"></i>
             </div>
+            <h4 style="font-weight: 700; color: #0f172a; margin: 0; font-size: 22px;">Create Account</h4>
+            <p style="color: #64748b; font-size: 13px; margin: 2px 0 0;">Join the innovation ecosystem</p>
+        </div>
+        
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; font-size: 13px;
+                        {% if message.tags == 'success' %}background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0;
+                        {% elif message.tags == 'error' %}background: #fecaca; color: #991b1b; border: 1px solid #fca5a5;
+                        {% else %}background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe;{% endif %}">
+                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}" style="font-size: 14px;"></i>
+                    <span style="flex: 1; font-weight: 500;">{{ message }}</span>
+                    <button onclick="this.parentElement.style.display='none'" style="background: none; border: none; font-size: 16px; cursor: pointer; color: inherit; opacity: 0.5; padding: 0 4px;">&times;</button>
+                </div>
+            {% endfor %}
         {% endif %}
         
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Username:</label>
-            {{ form.username }}
-            {% if form.username.errors %}
-                <div style="color: red; font-size: 14px;">{{ form.username.errors }}</div>
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div style="background: #fef2f2; color: #991b1b; padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; border: 1px solid #fecaca; font-size: 13px;">
+                    {{ form.non_field_errors }}
+                </div>
             {% endif %}
-        </div>
-        
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Email:</label>
-            {{ form.email }}
-            {% if form.email.errors %}
-                <div style="color: red; font-size: 14px;">{{ form.email.errors }}</div>
-            {% endif %}
-        </div>
-        
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Password:</label>
-            {{ form.password1 }}
-            {% if form.password1.errors %}
-                <div style="color: red; font-size: 14px;">{{ form.password1.errors }}</div>
-            {% endif %}
-        </div>
-        
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Confirm Password:</label>
-            {{ form.password2 }}
-            {% if form.password2.errors %}
-                <div style="color: red; font-size: 14px;">{{ form.password2.errors }}</div>
-            {% endif %}
-        </div>
-        
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Role:</label>
-            {{ form.role }}
-            {% if form.role.errors %}
-                <div style="color: red; font-size: 14px;">{{ form.role.errors }}</div>
-            {% endif %}
-        </div>
-        
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Company Name (for Startups only):</label>
-            {{ form.company_name }}
-            {% if form.company_name.errors %}
-                <div style="color: red; font-size: 14px;">{{ form.company_name.errors }}</div>
-            {% endif %}
-        </div>
-        
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Bio:</label>
-            {{ form.bio }}
-            {% if form.bio.errors %}
-                <div style="color: red; font-size: 14px;">{{ form.bio.errors }}</div>
-            {% endif %}
-        </div>
-        
-        <button type="submit" style="width: 100%; background: #28a745; color: white; padding: 12px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">
-            Register
-        </button>
-    </form>
+            
+            <!-- Username -->
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; color: #0f172a;">
+                    <i class="fas fa-user" style="color: #4A90D9; margin-right: 6px;"></i>
+                    Username <span style="color: #ef4444;">*</span>
+                </label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <div style="color: #dc2626; font-size: 12px; margin-top: 4px;">{{ form.username.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Email -->
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; color: #0f172a;">
+                    <i class="fas fa-envelope" style="color: #4A90D9; margin-right: 6px;"></i>
+                    Email <span style="color: #ef4444;">*</span>
+                </label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <div style="color: #dc2626; font-size: 12px; margin-top: 4px;">{{ form.email.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Password -->
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; color: #0f172a;">
+                    <i class="fas fa-lock" style="color: #4A90D9; margin-right: 6px;"></i>
+                    Password <span style="color: #ef4444;">*</span>
+                </label>
+                {{ form.password1 }}
+                {% if form.password1.errors %}
+                    <div style="color: #dc2626; font-size: 12px; margin-top: 4px;">{{ form.password1.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Confirm Password -->
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; color: #0f172a;">
+                    <i class="fas fa-check-circle" style="color: #4A90D9; margin-right: 6px;"></i>
+                    Confirm Password <span style="color: #ef4444;">*</span>
+                </label>
+                {{ form.password2 }}
+                {% if form.password2.errors %}
+                    <div style="color: #dc2626; font-size: 12px; margin-top: 4px;">{{ form.password2.errors }}</div>
+                {% endif %}
+            </div>
+            
+          <!-- Role Selection — NO ICONS -->
+<div style="margin-bottom: 20px;">
+    <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: #0f172a;">
+        Role <span style="color: #ef4444;">*</span>
+    </label>
     
-    <p style="text-align: center; margin-top: 15px;">
-        Already have an account? <a href="{% url 'users:login' %}">Login here</a>
-    </p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+        <!-- Startup -->
+        <label style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; transition: all 0.3s; background: #f8fafc;">
+            <input type="radio" name="role" value="startup" style="width: 18px; height: 18px; accent-color: #4A90D9; cursor: pointer;">
+            <div>
+                <div style="font-weight: 600; font-size: 13px; color: #0f172a;">Startup</div>
+                <div style="font-size: 10px; color: #94a3b8;">Post challenges</div>
+            </div>
+        </label>
+        
+        <!-- Innovator (Default) -->
+        <label style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 2px solid #4A90D9; border-radius: 12px; cursor: pointer; transition: all 0.3s; background: #f0f7ff;">
+            <input type="radio" name="role" value="innovator" checked style="width: 18px; height: 18px; accent-color: #4A90D9; cursor: pointer;">
+            <div>
+                <div style="font-weight: 600; font-size: 13px; color: #0f172a;">Innovator</div>
+                <div style="font-size: 10px; color: #94a3b8;">Submit solutions</div>
+            </div>
+        </label>
+        
+        <!-- Mentor -->
+        <label style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; transition: all 0.3s; background: #f8fafc;">
+            <input type="radio" name="role" value="mentor" style="width: 18px; height: 18px; accent-color: #4A90D9; cursor: pointer;">
+            <div>
+                <div style="font-weight: 600; font-size: 13px; color: #0f172a;">Mentor</div>
+                <div style="font-size: 10px; color: #94a3b8;">Rate & guide</div>
+            </div>
+        </label>
+    </div>
+    
+    {% if form.role.errors %}
+        <div style="color: #dc2626; font-size: 12px; margin-top: 4px;">{{ form.role.errors }}</div>
+    {% endif %}
 </div>
+            
+            <!-- Company Name (Startups only) -->
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; color: #0f172a;">
+                    <i class="fas fa-building" style="color: #4A90D9; margin-right: 6px;"></i>
+                    Company Name <span style="font-weight: 400; color: #94a3b8;">(Startups only)</span>
+                </label>
+                {{ form.company_name }}
+                {% if form.company_name.errors %}
+                    <div style="color: #dc2626; font-size: 12px; margin-top: 4px;">{{ form.company_name.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Bio -->
+            <div style="margin-bottom: 24px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; color: #0f172a;">
+                    <i class="fas fa-align-left" style="color: #4A90D9; margin-right: 6px;"></i>
+                    Bio <span style="font-weight: 400; color: #94a3b8;">(Optional)</span>
+                </label>
+                {{ form.bio }}
+                {% if form.bio.errors %}
+                    <div style="color: #dc2626; font-size: 12px; margin-top: 4px;">{{ form.bio.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" style="width: 100%; background: linear-gradient(135deg, #4A90D9, #2C5F8A); color: white; padding: 14px; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 16px rgba(74,144,217,0.25);">
+                <i class="fas fa-user-plus"></i> Create Account
+            </button>
+            
+        </form>
+        
+        <p style="text-align: center; margin-top: 18px; color: #6b7280; font-size: 13px;">
+            Already have an account? <a href="{% url 'users:login' %}" style="color: #4A90D9; text-decoration: none; font-weight: 600;">Login here</a>
+        </p>
+        
+    </div>
+</div>
+
+<style>
+    input, select, textarea {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        background: #f8fafc;
+        font-family: 'Inter', sans-serif;
+        color: #0f172a;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+        border-color: #4A90D9;
+        outline: none;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(74,144,217,0.08);
+    }
+    
+    textarea {
+        min-height: 80px;
+        resize: vertical;
+    }
+    
+    button[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(74,144,217,0.35);
+    }
+    
+    @media (max-width: 576px) {
+        div[style*="grid-template-columns: 1fr 1fr 1fr"] {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+
 {% endblock %}

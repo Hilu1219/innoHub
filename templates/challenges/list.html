@@ -1,57 +1,144 @@
 {% extends 'base.html' %}
 
-{% block title %}Challenges - InnoHub{% endblock %}
+{% block page_title %}Challenges{% endblock %}
+{% block page_subtitle %}Browse challenges from startups and submit your solutions{% endblock %}
 
 {% block content %}
-<div style="max-width: 1200px; margin: 0 auto; padding: 20px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
-        <h1>🚀 Challenges</h1>
-        {% if user.is_authenticated and user.is_startup %}
-            <a href="/challenges/create/" style="background: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">+ Post Challenge</a>
-        {% endif %}
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">
+        <i class="fas fa-tasks" style="color: #4A90D9;"></i> Challenges
+    </h4>
+    {% if user.is_authenticated and user.is_startup %}
+        <a href="{% url 'challenges:create' %}" class="btn" style="background: linear-gradient(135deg, #4A90D9, #2C5F8A); color: #fff; padding: 10px 24px; border-radius: 50px; text-decoration: none; font-weight: 600;">
+            <i class="fas fa-plus-circle"></i> Post a Challenge
+        </a>
+    {% endif %}
+</div>
+
+<!-- ============================================================
+     SEARCH & FILTER
+     ============================================================ -->
+<form method="get" action="{% url 'challenges:list' %}" style="margin-bottom: 24px;">
+    <div class="row g-3">
+        <div class="col-md-5">
+            <div style="position: relative;">
+                <i class="fas fa-search" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                <input type="text" name="search" class="form-control" placeholder="🔍 Search challenges..." 
+                       value="{{ request.GET.search }}" 
+                       style="border-radius: 50px; padding: 12px 20px 12px 48px; border: 1.5px solid #e2e8f0; width: 100%;">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <select name="category" class="form-select" style="border-radius: 50px; padding: 12px 20px; border: 1.5px solid #e2e8f0; width: 100%;">
+                <option value="">All Categories</option>
+                <option value="tech" {% if request.GET.category == 'tech' %}selected{% endif %}>Technology</option>
+                <option value="health" {% if request.GET.category == 'health' %}selected{% endif %}>Healthcare</option>
+                <option value="education" {% if request.GET.category == 'education' %}selected{% endif %}>Education</option>
+                <option value="finance" {% if request.GET.category == 'finance' %}selected{% endif %}>Finance</option>
+                <option value="sustainability" {% if request.GET.category == 'sustainability' %}selected{% endif %}>Sustainability</option>
+                <option value="agriculture" {% if request.GET.category == 'agriculture' %}selected{% endif %}>Agriculture</option>
+                <option value="ai" {% if request.GET.category == 'ai' %}selected{% endif %}>Artificial Intelligence</option>
+                <option value="other" {% if request.GET.category == 'other' %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="sort" class="form-select" style="border-radius: 50px; padding: 12px 20px; border: 1.5px solid #e2e8f0; width: 100%;">
+                <option value="newest" {% if request.GET.sort == 'newest' or not request.GET.sort %}selected{% endif %}>Sort by: Newest</option>
+                <option value="oldest" {% if request.GET.sort == 'oldest' %}selected{% endif %}>Sort by: Oldest</option>
+                <option value="reward" {% if request.GET.sort == 'reward' %}selected{% endif %}>Sort by: Highest Reward</option>
+                <option value="views" {% if request.GET.sort == 'views' %}selected{% endif %}>Sort by: Most Views</option>
+                <option value="deadline" {% if request.GET.sort == 'deadline' %}selected{% endif %}>Sort by: Deadline (Soonest)</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <button type="submit" style="background: #4A90D9; color: #fff; border: none; border-radius: 50px; padding: 12px 20px; width: 100%; cursor: pointer; transition: all 0.3s;">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
     </div>
-    
-    <p style="color: #666; margin-bottom: 20px;">Browse challenges from startups and submit your solutions.</p>
-    
+</form>
+
+<!-- ============================================================
+     CHALLENGE LIST
+     ============================================================ -->
+<div class="row g-4">
     {% if challenges %}
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px;">
-            {% for challenge in challenges %}
-                <div style="background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: transform 0.3s;">
-                    <div style="display: flex; justify-content: space-between; align-items: start;">
-                        <h3 style="color: #2c3e50; margin-bottom: 10px;">{{ challenge.title }}</h3>
-                        <span style="background: #e8f4f8; color: #007bff; padding: 4px 12px; border-radius: 20px; font-size: 12px;">{{ challenge.get_category_display }}</span>
-                    </div>
-                    
-                    <p style="color: #666; margin: 10px 0;">{{ challenge.description|truncatewords:25 }}</p>
-                    
-                    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin: 15px 0; font-size: 14px; color: #666;">
-                        <span>🏢 {{ challenge.startup.company_name|default:challenge.startup.username }}</span>
-                        {% if challenge.reward %}
-                            <span>💰 {{ challenge.reward }}</span>
-                        {% endif %}
-                        <span>📅 {{ challenge.deadline|date:"M d, Y" }}</span>
-                        <span>👁️ {{ challenge.views }} views</span>
-                    </div>
-                    
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
-                        <span style="font-size: 14px; color: #28a745;">
-                            {{ challenge.solutions.count }} solution{{ challenge.solutions.count|pluralize }}
+        {% for challenge in challenges %}
+            <div class="col-md-4">
+                <div class="card-premium h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge" style="background: #4A90D9; color: #fff; padding: 4px 14px; border-radius: 50px; font-size: 11px;">
+                            {{ challenge.get_category_display }}
                         </span>
-                        <a href="/challenges/{{ challenge.id }}/" style="background: #007bff; color: white; padding: 8px 16px; text-decoration: none; border-radius: 5px; font-size: 14px;">View Details →</a>
+                        <small class="text-muted">
+                            <i class="far fa-clock me-1"></i>{{ challenge.deadline|timeuntil }} left
+                        </small>
+                    </div>
+                    <h6 class="fw-bold">{{ challenge.title|truncatechars:40 }}</h6>
+                    <p class="text-muted small">{{ challenge.description|truncatewords:15 }}</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-building me-1"></i>
+                            {{ challenge.startup.company_name|default:challenge.startup.username }}
+                        </small>
+                        <a href="/challenges/{{ challenge.id }}/" class="btn btn-sm" style="background:#4A90D9;color:#fff;border-radius:50px;padding:4px 16px;text-decoration:none;">
+                            View <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
                     </div>
                 </div>
-            {% endfor %}
-        </div>
+            </div>
+        {% endfor %}
     {% else %}
-        <div style="text-align: center; padding: 60px 20px; background: white; border-radius: 10px;">
-            <h2 style="color: #666;">No Challenges Available Yet</h2>
-            <p style="color: #999; margin: 10px 0;">Be the first to post a challenge!</p>
-            {% if user.is_authenticated and user.is_startup %}
-                <a href="/challenges/create/" style="display: inline-block; margin-top: 20px; background: #28a745; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px;">Post a Challenge</a>
-            {% else %}
-                <p style="color: #999; margin-top: 10px;">Startups can post challenges after logging in.</p>
-            {% endif %}
+        <div class="col-12">
+            <div class="empty-state-container" style="border: 2px dashed #D6E8F7; border-radius: 20px; padding: 50px 40px; text-align: center; background: #f0f7ff;">
+                <div style="width: 80px; height: 80px; background: rgba(74,144,217,0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                    <i class="fas fa-inbox" style="font-size: 32px; color: #94a3b8;"></i>
+                </div>
+                <h5 style="color: #0f172a; font-weight: 700;">No Challenges Available Yet</h5>
+                <p class="text-muted" style="max-width: 400px; margin: 8px auto 20px;">
+                    Be the first to post a challenge and start innovating!
+                </p>
+                {% if user.is_authenticated and user.is_startup %}
+                    <a href="{% url 'challenges:create' %}" class="btn" style="background: linear-gradient(135deg, #4A90D9, #2C5F8A); color: #fff; padding: 12px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-block;">
+                        <i class="fas fa-plus-circle"></i> Post Your First Challenge
+                    </a>
+                {% else %}
+                    <p class="text-muted small">Startups can post challenges after logging in.</p>
+                    <a href="{% url 'users:login' %}" class="btn" style="background: #4A90D9; color: #fff; padding: 10px 24px; border-radius: 50px; text-decoration: none; display: inline-block;">
+                        <i class="fas fa-sign-in-alt"></i> Login as Startup
+                    </a>
+                {% endif %}
+            </div>
         </div>
     {% endif %}
 </div>
+
+<!-- ============================================================
+     STYLES
+     ============================================================ -->
+<style>
+    .card-premium {
+        background: #ffffff;
+        border: none;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-premium:hover {
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        transform: translateY(-4px);
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #4A90D9;
+        box-shadow: 0 0 0 3px rgba(74,144,217,0.1);
+    }
+</style>
+
 {% endblock %}

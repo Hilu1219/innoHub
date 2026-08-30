@@ -6,58 +6,18 @@
 {% block content %}
 
 <!-- ============================================================
-     STAT CARDS
+     TWO-COLUMN LAYOUT — Left Content + Right Sidebar
      ============================================================ -->
-<div class="row g-4 mb-4">
-    <div class="col-md-3 col-sm-6">
-        <div class="stat-card">
-            <div class="stat-icon" style="background: rgba(16,185,129,0.12); color: #10b981;">
-                <i class="fas fa-users"></i>
-            </div>
-            <div class="stat-number">{{ total_users|default:0 }}</div>
-            <div class="stat-label">Total Users</div>
-            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 12% this month</div>
-        </div>
-    </div>
-    <div class="col-md-3 col-sm-6">
-        <div class="stat-card" style="border-left-color: #fbbf24;">
-            <div class="stat-icon" style="background: rgba(251,191,36,0.12); color: #fbbf24;">
-                <i class="fas fa-tasks"></i>
-            </div>
-            <div class="stat-number">{{ total_challenges|default:0 }}</div>
-            <div class="stat-label">Total Challenges</div>
-            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 8% this month</div>
-        </div>
-    </div>
-    <div class="col-md-3 col-sm-6">
-        <div class="stat-card" style="border-left-color: #34d399;">
-            <div class="stat-icon" style="background: rgba(52,211,153,0.12); color: #34d399;">
-                <i class="fas fa-lightbulb"></i>
-            </div>
-            <div class="stat-number">{{ total_solutions|default:0 }}</div>
-            <div class="stat-label">Total Solutions</div>
-            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 15% this month</div>
-        </div>
-    </div>
-    <div class="col-md-3 col-sm-6">
-        <div class="stat-card" style="border-left-color: #fb923c;">
-            <div class="stat-icon" style="background: rgba(251,146,60,0.12); color: #fb923c;">
-                <i class="fas fa-handshake"></i>
-            </div>
-            <div class="stat-number">0</div>
-            <div class="stat-label">Collaborations</div>
-            <div class="stat-trend neutral"><i class="fas fa-minus"></i> No activity</div>
-        </div>
-    </div>
-</div>
+<div class="row g-4">
 
-<!-- ============================================================
-     GREETING BANNER
-     ============================================================ -->
-<div class="card-premium mb-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; border: none;">
-    <div class="row align-items-center">
-        <div class="col-md-8">
-            <div class="d-flex align-items-center gap-3">
+    <!-- ============================================================
+         LEFT COLUMN — Main Content
+         ============================================================ -->
+    <div class="col-lg-8">
+
+        <!-- === GREETING BANNER === -->
+        <div class="card-premium mb-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; border: none;">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
                 <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; color: #fff;">
                     {{ user.username|first|upper }}
                 </div>
@@ -72,178 +32,41 @@
                         {% endif %}
                     </p>
                 </div>
+                <div class="ms-auto">
+                    <span class="badge" style="background: rgba(16,185,129,0.2); color: #10b981; padding: 6px 20px; border-radius: 50px; font-size: 13px; border: 1px solid rgba(16,185,129,0.2);">
+                        <i class="fas fa-check-circle me-1"></i> Active
+                    </span>
+                </div>
             </div>
         </div>
-        <div class="col-md-4 text-end">
-            <span class="badge" style="background: rgba(16,185,129,0.2); color: #10b981; padding: 6px 20px; border-radius: 50px; font-size: 13px; font-weight: 500; border: 1px solid rgba(16,185,129,0.2);">
-                <i class="fas fa-check-circle me-1"></i> Active
-            </span>
-        </div>
-    </div>
-</div>
 
-<!-- ============================================================
-     TWO-COLUMN LAYOUT
-     ============================================================ -->
-<div class="row g-4">
-
-    <!-- ============================================================
-         LEFT COLUMN — Content + Empty State
-         ============================================================ -->
-    <div class="col-lg-7">
-
-        <!-- === EMPTY STATE — WHEN NO CHALLENGES === -->
-        {% if not my_challenges and not my_solutions %}
+        <!-- === EMPTY STATE OR CONTENT === -->
+        {% if not my_challenges and not my_solutions and not pending_reviews %}
         <div class="card-premium" style="border: 2px dashed #d1d5db; background: #fafbfc;">
             <div class="text-center py-4">
-                <!-- Illustration -->
-                <div style="width: 120px; height: 120px; margin: 0 auto 20px; position: relative;">
-                    <div style="width: 100%; height: 100%; background: rgba(16,185,129,0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                        <i class="fas fa-rocket" style="font-size: 48px; color: #10b981;"></i>
-                    </div>
-                    <div style="position: absolute; bottom: 0; right: 0; width: 40px; height: 40px; background: #fbbf24; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #fff;">
-                        <i class="fas fa-plus" style="color: #fff; font-size: 18px;"></i>
-                    </div>
+                <div style="width: 80px; height: 80px; background: rgba(16,185,129,0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                    <i class="fas fa-rocket" style="font-size: 32px; color: #10b981;"></i>
                 </div>
-
-                <h5 style="font-weight: 700; color: #0f172a;">Welcome to InnoHub! 🚀</h5>
-                <p style="color: #64748b; max-width: 400px; margin: 0 auto 20px;">
+                <h5 style="font-weight: 700; color: #0f172a;">Welcome to InnoHub!</h5>
+                <p style="color: #64748b; max-width: 400px; margin: 0 auto 12px;">
                     Your innovation journey starts here. Take the first step and make an impact.
                 </p>
-
-                <!-- Quick Action Grid -->
-                <div class="row g-3" style="max-width: 500px; margin: 0 auto;">
-                    {% if user.is_startup %}
-                    <div class="col-6">
-                        <a href="{% url 'challenges:create' %}" class="btn" style="background: #10b981; color: #fff; border-radius: 12px; padding: 14px 10px; width: 100%; font-weight: 600; text-decoration: none; display: block; transition: all 0.3s;">
-                            <i class="fas fa-plus-circle me-2"></i> Create Challenge
-                        </a>
-                    </div>
-                    {% endif %}
-                    {% if user.is_innovator %}
-                    <div class="col-6">
-                        <a href="/challenges/" class="btn" style="background: #fbbf24; color: #0f172a; border-radius: 12px; padding: 14px 10px; width: 100%; font-weight: 600; text-decoration: none; display: block; transition: all 0.3s;">
-                            <i class="fas fa-lightbulb me-2"></i> Find Challenge
-                        </a>
-                    </div>
-                    {% endif %}
-                    <div class="col-6">
-                        <a href="{% url 'users:edit_profile' %}" class="btn" style="background: #e2e8f0; color: #0f172a; border-radius: 12px; padding: 14px 10px; width: 100%; font-weight: 600; text-decoration: none; display: block; transition: all 0.3s;">
-                            <i class="fas fa-user-edit me-2"></i> Complete Profile
-                        </a>
-                    </div>
-                    <div class="col-6">
-                        <a href="#" onclick="alert('Coming soon!')" class="btn" style="background: #8b5cf6; color: #fff; border-radius: 12px; padding: 14px 10px; width: 100%; font-weight: 600; text-decoration: none; display: block; transition: all 0.3s;">
-                            <i class="fas fa-users me-2"></i> Invite Mentor
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        {% endif %}
-
-        <!-- === MY CHALLENGES (Startup) === -->
-        {% if user.is_startup and my_challenges %}
-        <div class="card-premium">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="fw-bold mb-0">
-                    <i class="fas fa-folder-open me-2" style="color: #10b981;"></i>My Challenges
-                    <span class="badge ms-2" style="background: #f1f5f9; color: #475569; font-weight: 500; padding: 2px 10px; border-radius: 50px; font-size: 11px;">
-                        {{ my_challenges|length }}
-                    </span>
-                </h6>
-                <a href="{% url 'challenges:my_challenges' %}" class="btn btn-sm" style="background: #10b981; color: #fff; border-radius: 50px; padding: 4px 16px; font-size: 12px;">
-                    View All <i class="fas fa-arrow-right ms-1"></i>
-                </a>
-            </div>
-            {% for challenge in my_challenges|slice:":3" %}
-            <div class="d-flex justify-content-between align-items-center border-bottom py-2">
-                <div>
-                    <a href="/challenges/{{ challenge.id }}/" class="fw-bold text-decoration-none" style="color: var(--text-primary); font-size: 14px;">
-                        {{ challenge.title }}
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="{% url 'users:edit_profile' %}" class="btn" style="background: #10b981; color: #fff; border-radius: 50px; padding: 8px 20px; text-decoration: none; font-weight: 600;">
+                        <i class="fas fa-user-edit me-1"></i> Complete Profile
                     </a>
-                    <br>
-                    <small class="text-muted" style="font-size: 12px;">
-                        <i class="far fa-clock me-1"></i>{{ challenge.deadline|timeuntil }} left
-                        <span class="mx-2">•</span>
-                        <i class="fas fa-comment me-1"></i>{{ challenge.solutions.count }} solutions
-                    </small>
                 </div>
-                <span class="badge" style="background: {% if challenge.is_active %}#10b981{% else %}#ef4444{% endif %}; color: #fff; padding: 4px 12px; border-radius: 50px; font-size: 10px; font-weight: 500;">
-                    {{ challenge.is_active|yesno:"Active,Closed" }}
-                </span>
             </div>
-            {% endfor %}
         </div>
         {% endif %}
 
-        <!-- === MY SOLUTIONS (Innovator) === -->
-        {% if user.is_innovator and my_solutions %}
-        <div class="card-premium">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="fw-bold mb-0">
-                    <i class="fas fa-lightbulb me-2" style="color: #fbbf24;"></i>My Solutions
-                    <span class="badge ms-2" style="background: #f1f5f9; color: #475569; font-weight: 500; padding: 2px 10px; border-radius: 50px; font-size: 11px;">
-                        {{ my_solutions|length }}
-                    </span>
-                </h6>
-                <a href="{% url 'challenges:my_solutions' %}" class="btn btn-sm" style="background: #10b981; color: #fff; border-radius: 50px; padding: 4px 16px; font-size: 12px;">
-                    View All <i class="fas fa-arrow-right ms-1"></i>
-                </a>
-            </div>
-            {% for solution in my_solutions|slice:":3" %}
-            <div class="d-flex justify-content-between align-items-center border-bottom py-2">
-                <div>
-                    <a href="/challenges/solution/{{ solution.id }}/" class="fw-bold text-decoration-none" style="color: var(--text-primary); font-size: 14px;">
-                        {{ solution.title }}
-                    </a>
-                    <br>
-                    <small class="text-muted" style="font-size: 12px;">
-                        <i class="fas fa-tasks me-1"></i>{{ solution.challenge.title }}
-                        <span class="mx-2">•</span>
-                        <i class="fas fa-star me-1" style="color: #fbbf24;"></i>{{ solution.average_rating|floatformat:1 }}/5.0
-                    </small>
-                </div>
-                <span class="badge" style="background: {% if solution.is_approved %}#10b981{% else %}#fbbf24{% endif %}; color: {% if solution.is_approved %}#fff{% else %}#000{% endif %}; padding: 4px 12px; border-radius: 50px; font-size: 10px; font-weight: 500;">
-                    {{ solution.is_approved|yesno:"Approved,Pending" }}
-                </span>
-            </div>
-            {% endfor %}
-        </div>
-        {% endif %}
-
-        <!-- === PENDING REVIEWS (Mentor) === -->
-        {% if user.is_mentor and pending_reviews %}
-        <div class="card-premium">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="fw-bold mb-0">
-                    <i class="fas fa-star me-2" style="color: #fb923c;"></i>Pending Reviews
-                    <span class="badge ms-2" style="background: #fb923c; color: #fff; padding: 2px 10px; border-radius: 50px; font-size: 11px;">
-                        {{ pending_reviews }}
-                    </span>
-                </h6>
-            </div>
-            <p class="text-muted small">{{ pending_reviews }} solutions waiting for your review.</p>
-            <a href="/challenges/" class="btn-accent" style="padding: 6px 20px; font-size: 13px;">
-                <i class="fas fa-star me-1"></i> Review Now
-            </a>
-        </div>
-        {% endif %}
-
-    </div>
-
-    <!-- ============================================================
-         RIGHT COLUMN — Quick Actions + Recent Activity
-         ============================================================ -->
-    <div class="col-lg-5">
-
-        <!-- Quick Actions -->
-        <div class="card-premium">
+        <!-- === QUICK ACTIONS === -->
+        <div class="card-premium mt-4">
             <h6 class="fw-bold mb-3">
                 <i class="fas fa-bolt me-2" style="color: #fbbf24;"></i>Quick Actions
             </h6>
             <div class="d-grid gap-2">
-                <a href="/challenges/" class="quick-action-btn">
+                <a href="{% url 'challenges:list' %}" class="quick-action-btn">
                     <i class="fas fa-tasks" style="color: #10b981;"></i> Browse Challenges
                 </a>
                 {% if user.is_startup %}
@@ -252,12 +75,12 @@
                 </a>
                 {% endif %}
                 {% if user.is_innovator %}
-                <a href="/challenges/" class="quick-action-btn">
+                <a href="{% url 'challenges:list' %}" class="quick-action-btn">
                     <i class="fas fa-lightbulb" style="color: #fbbf24;"></i> Find Challenge
                 </a>
                 {% endif %}
                 {% if user.is_mentor %}
-                <a href="/challenges/" class="quick-action-btn">
+                <a href="{% url 'challenges:list' %}?status=pending" class="quick-action-btn">
                     <i class="fas fa-star" style="color: #fb923c;"></i> Rate Solutions
                 </a>
                 {% endif %}
@@ -267,8 +90,63 @@
             </div>
         </div>
 
-        <!-- Trending Ideas (Always Show) -->
-        <div class="card-premium mt-4" style="background: linear-gradient(135deg, #f0fdf4, #ecfdf5); border: 1px solid #d1fae5;">
+        <!-- === ROLE-SPECIFIC CONTENT === -->
+        {% if user.is_startup and my_challenges %}
+        <div class="card-premium mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0"><i class="fas fa-folder-open me-2" style="color: #10b981;"></i>My Challenges</h6>
+                <a href="{% url 'challenges:my_challenges' %}" class="btn btn-sm" style="background: #10b981; color: #fff; border-radius: 50px; padding: 4px 16px; font-size: 12px;">View All</a>
+            </div>
+            {% for challenge in my_challenges|slice:":3" %}
+            <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                <div>
+                    <a href="/challenges/{{ challenge.id }}/" class="fw-bold text-decoration-none" style="color: var(--text-primary); font-size: 14px;">{{ challenge.title }}</a>
+                    <br><small class="text-muted"><i class="far fa-clock me-1"></i>{{ challenge.deadline|timeuntil }} left</small>
+                </div>
+                <span class="badge" style="background: {% if challenge.is_active %}#10b981{% else %}#ef4444{% endif %}; color: #fff; padding: 4px 12px; border-radius: 50px; font-size: 10px;">{{ challenge.is_active|yesno:"Active,Closed" }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if user.is_innovator and my_solutions %}
+        <div class="card-premium mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0"><i class="fas fa-lightbulb me-2" style="color: #fbbf24;"></i>My Solutions</h6>
+                <a href="{% url 'challenges:my_solutions' %}" class="btn btn-sm" style="background: #10b981; color: #fff; border-radius: 50px; padding: 4px 16px; font-size: 12px;">View All</a>
+            </div>
+            {% for solution in my_solutions|slice:":3" %}
+            <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                <div>
+                    <a href="/challenges/solution/{{ solution.id }}/" class="fw-bold text-decoration-none" style="color: var(--text-primary); font-size: 14px;">{{ solution.title }}</a>
+                    <br><small class="text-muted"><i class="fas fa-tasks me-1"></i>{{ solution.challenge.title }}</small>
+                </div>
+                <span class="badge" style="background: {% if solution.is_approved %}#10b981{% else %}#fbbf24{% endif %}; color: {% if solution.is_approved %}#fff{% else %}#000{% endif %}; padding: 4px 12px; border-radius: 50px; font-size: 10px;">{{ solution.is_approved|yesno:"Approved,Pending" }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if user.is_mentor and pending_reviews %}
+        <div class="card-premium mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0"><i class="fas fa-star me-2" style="color: #fb923c;"></i>Pending Reviews</h6>
+                <span class="badge" style="background: #fb923c; color: #fff; padding: 4px 12px; border-radius: 50px; font-size: 12px;">{{ pending_reviews }}</span>
+            </div>
+            <p class="text-muted small">{{ pending_reviews }} solutions waiting for review.</p>
+            <a href="/challenges/" class="btn-accent" style="padding: 6px 20px; font-size: 13px;"><i class="fas fa-star me-1"></i> Review Now</a>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- ============================================================
+         RIGHT COLUMN — Sidebar
+         ============================================================ -->
+    <div class="col-lg-4">
+
+        <!-- === TRENDING IDEAS === -->
+        <div class="card-premium" style="background: linear-gradient(135deg, #f0fdf4, #ecfdf5); border: 1px solid #d1fae5;">
             <h6 class="fw-bold mb-3" style="color: #065f46;">
                 <i class="fas fa-fire me-2" style="color: #f97316;"></i>Trending Ideas
             </h6>
@@ -301,7 +179,7 @@
             </div>
         </div>
 
-        <!-- Recent Activity -->
+        <!-- === RECENT ACTIVITY === -->
         <div class="card-premium mt-4">
             <h6 class="fw-bold mb-3">
                 <i class="fas fa-clock me-2" style="color: #94a3b8;"></i>Recent Activity
@@ -335,26 +213,22 @@
             </div>
         </div>
 
-    </div>
-</div>
-
-<!-- ============================================================
-     AI ASSISTANT BANNER
-     ============================================================ -->
-<div class="card-premium mt-4" style="background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; border: none;">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-        <div class="d-flex align-items-center gap-3">
-            <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(16,185,129,0.15); display: flex; align-items: center; justify-content: center;">
-                <i class="fas fa-robot" style="font-size: 22px; color: #10b981;"></i>
-            </div>
-            <div>
-                <h6 class="fw-bold mb-0" style="color: #fff;">AI Assistant</h6>
-                <p class="mb-0 small" style="color: rgba(255,255,255,0.5);">Get instant help with any question</p>
+        <!-- === AI ASSISTANT === -->
+        <div class="card-premium mt-4" style="background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; border: none;">
+            <div class="d-flex align-items-center gap-3">
+                <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(16,185,129,0.15); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-robot" style="font-size: 22px; color: #10b981;"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0" style="color: #fff;">AI Assistant</h6>
+                    <p class="mb-0 small" style="color: rgba(255,255,255,0.5);">Get instant help</p>
+                </div>
+                <button onclick="openChatbot()" class="btn btn-sm" style="background: #10b981; color: #fff; border-radius: 50px; padding: 6px 16px; margin-left: auto; border: none;">
+                    Chat <i class="fas fa-arrow-right ms-1"></i>
+                </button>
             </div>
         </div>
-        <button onclick="alert('AI Chatbot coming soon!')" class="btn-accent" style="padding: 8px 24px; font-size: 13px;">
-            <i class="fas fa-comment me-1"></i> Chat Now
-        </button>
+
     </div>
 </div>
 
@@ -362,58 +236,8 @@
      STYLES
      ============================================================ -->
 <style>
-    .stat-card {
-        background: #ffffff;
-        border: none;
-        border-radius: 16px;
-        padding: 24px 20px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        border-left: 4px solid #10b981;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .stat-card:hover {
-        box-shadow: 0 8px 30px rgba(0,0,0,0.10);
-        transform: translateY(-4px);
-    }
-
-    .stat-card .stat-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-        margin-bottom: 12px;
-    }
-
-    .stat-card .stat-number {
-        font-size: 28px;
-        font-weight: 800;
-        color: #0f172a;
-        letter-spacing: -0.5px;
-        line-height: 1.2;
-    }
-
-    .stat-card .stat-label {
-        color: #64748b;
-        font-size: 14px;
-        font-weight: 500;
-    }
-
-    .stat-card .stat-trend {
-        font-size: 12px;
-        font-weight: 600;
-        margin-top: 8px;
-    }
-
-    .stat-card .stat-trend.up { color: #10b981; }
-    .stat-card .stat-trend.down { color: #ef4444; }
-    .stat-card .stat-trend.neutral { color: #94a3b8; }
-
+    /* Stat card styles removed - only keeping styles for remaining elements */
+    
     .card-premium {
         background: #ffffff;
         border: none;
@@ -448,7 +272,6 @@
     }
 
     .quick-action-btn:hover i { color: #fff !important; }
-
     .quick-action-btn i { font-size: 18px; width: 24px; text-align: center; }
 
     .activity-item {
@@ -494,11 +317,6 @@
         transform: translateY(-3px);
         box-shadow: 0 12px 32px rgba(16,185,129,0.35);
         color: #fff;
-    }
-
-    @media (max-width: 768px) {
-        .stat-card .stat-number { font-size: 22px; }
-        .card-premium { padding: 16px; }
     }
 </style>
 

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Request Collaboration{% endblock %}
+{% block page_subtitle %}Connect with the startup{% endblock %}
+
+{% block content %}
+
+<div style="max-width: 600px; margin: 0 auto;">
+    
+    <!-- Header -->
+    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+        <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #8b5cf6, #6d28d9); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(139,92,246,0.25);">
+            <i class="fas fa-handshake" style="font-size: 28px; color: #fff;"></i>
+        </div>
+        <div>
+            <h4 style="font-weight: 800; color: #0f172a; margin: 0; font-size: 24px;">Request Collaboration</h4>
+            <p style="color: #64748b; margin: 2px 0 0; font-size: 14px;">Send a collaboration request to the startup</p>
+        </div>
+    </div>
+    
+    <!-- Solution Info -->
+    <div style="background: #f5f3ff; border-radius: 16px; padding: 20px; margin-bottom: 24px; border: 1px solid #ede9fe;">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span style="background: #8b5cf6; color: #fff; padding: 4px 14px; border-radius: 50px; font-size: 11px; font-weight: 600;">
+                {{ solution.challenge.get_category_display }}
+            </span>
+            <h6 style="font-weight: 700; color: #5b21b6; margin: 0; font-size: 15px;">
+                {{ solution.challenge.title }}
+            </h6>
+        </div>
+        <div style="display: flex; gap: 16px; margin-top: 8px; font-size: 12px; color: #5b21b6; flex-wrap: wrap;">
+            <span><i class="fas fa-user"></i> Submitted by: {{ solution.innovator.username }}</span>
+            <span><i class="fas fa-building"></i> Startup: {{ solution.challenge.startup.company_name|default:solution.challenge.startup.username }}</span>
+            <span><i class="fas fa-star" style="color: #fbbf24;"></i> Rating: {{ solution.average_rating|floatformat:1 }}/5.0</span>
+        </div>
+    </div>
+    
+    <!-- Form Card -->
+    <div style="background: #ffffff; border-radius: 20px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #f1f5f9;">
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: #0f172a;">
+                    <i class="fas fa-comment" style="color: #8b5cf6; margin-right: 8px;"></i>
+                    Message to the Startup
+                </label>
+                <textarea name="message" rows="5" placeholder="Explain why you'd like to collaborate on this challenge..." style="width: 100%; padding: 12px 16px; border: 1.5px solid #e2e8f0; border-radius: 12px; font-size: 14px; transition: all 0.3s; background: #f8fafc; font-family: 'Inter', sans-serif; resize: vertical; min-height: 120px;">I would love to collaborate with you on this challenge. I believe my solution can make a real impact.</textarea>
+            </div>
+            
+            <!-- Info Box -->
+            <div style="background: #f0fdf4; border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; border: 1px solid #d1fae5;">
+                <p style="margin: 0; font-size: 13px; color: #065f46;">
+                    <i class="fas fa-info-circle" style="color: #10b981;"></i>
+                    The startup will receive your request and can accept or decline it.
+                </p>
+            </div>
+            
+            <!-- Submit Buttons -->
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid #f1f5f9;">
+                <button type="submit" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white; padding: 14px 40px; border: none; border-radius: 50px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 16px rgba(139,92,246,0.25);">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Request
+                </button>
+                <a href="{% url 'challenges:solution_detail' solution.id %}" style="background: #f1f5f9; color: #0f172a; padding: 14px 32px; border-radius: 50px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.3s; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-times"></i>
+                    Cancel
+                </a>
+            </div>
+            
+        </form>
+    </div>
+</div>
+
+<style>
+    textarea:focus {
+        border-color: #8b5cf6;
+        outline: none;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(139,92,246,0.08);
+    }
+    
+    button[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(139,92,246,0.35);
+    }
+</style>
+
+{% endblock %}
